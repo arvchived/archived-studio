@@ -17,17 +17,11 @@ const root = document.documentElement;
 if (reduced) root.classList.add('reduced');
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-/* ---------- Pieces flown through in the 3D archive (same order as the caption) ---------- */
-const PIECES = [
-  { src: 'work/thumb-season5-toronto', name: 'Season 5 launch banner' },
-  { src: 'work/icon-smith-point-guard', name: 'Smith, point guard icon' },
-  { src: 'work/thumb-nathan-smith', name: 'Nathan Smith player feature' },
-  { src: 'work/poster-next-journey', name: 'On to the next journey poster' },
-  { src: 'work/thumb-get-into-the-spirit', name: 'Get Into the Spirit' },
-  { src: 'work/icon-happy-halloween', name: 'Happy Halloween icon' },
-  { src: 'work/thumb-trick-or-treat', name: 'Trick or Treat' },
-  { src: 'work/thumb-season5-intro', name: 'Season 5 player intro' },
-];
+/* ---------- Pieces flown through in the 3D archive: anything in work.js with a "walk" number ---------- */
+const PIECES = (window.ARCHIVED?.work || [])
+  .filter((w) => w.walk && w.kind !== 'website')
+  .sort((a, b) => a.walk - b.walk)
+  .map((w) => ({ src: `work/${w.file}`, name: w.title }));
 
 /* ---------- Smooth scroll ---------- */
 let lenis = null;
@@ -36,17 +30,26 @@ if (!reduced) {
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll('a[href^="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href');
-      const el = id === '#top' ? 0 : document.querySelector(id);
-      if (el === null) return;
-      e.preventDefault();
-      lenis.scrollTo(el, { offset: 0, duration: 1.4 });
-      if (id !== '#top') el.setAttribute('tabindex', '-1'), el.focus({ preventScroll: true });
-    });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    const id = a.getAttribute('href');
+    const el = id === '#top' ? 0 : document.getElementById(id.slice(1));
+    if (el === null) return;
+    e.preventDefault();
+    const gap = el ? parseFloat(getComputedStyle(el).scrollMarginTop) || 0 : 0; // room for the switch bar
+    lenis.scrollTo(el, { offset: -gap, duration: 1.4 });
+    if (id !== '#top') el.setAttribute('tabindex', '-1'), el.focus({ preventScroll: true });
   });
 }
+
+/* ---------- Sections (sections.js decides what shows, this keeps the scrolling in step) ---------- */
+window.addEventListener('section:change', () => { lenis?.resize(); ScrollTrigger.refresh(); });
+window.addEventListener('section:go', (e) => {
+  if (!lenis) return;
+  e.preventDefault();
+  lenis.scrollTo(e.detail.target || 0, { duration: 1, immediate: e.detail.instant, force: true });
+});
 
 /* ---------- Nav state ---------- */
 const nav = document.querySelector('.nav');
@@ -107,15 +110,16 @@ document.addEventListener('contextmenu', (e) => { if (e.target.closest('.frame')
 const lb = document.getElementById('lightbox');
 const lbImg = document.getElementById('lb-img');
 const lbTitle = document.getElementById('lb-title');
-document.querySelectorAll('.piece').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    lbImg.src = btn.dataset.full;
-    lbImg.alt = btn.querySelector('img').alt;
-    lbTitle.textContent = btn.dataset.title;
-    lb.showModal();
-    lenis?.stop();
-  });
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.piece');
+  if (!btn) return;
+  lbImg.src = btn.dataset.full;
+  lbImg.alt = btn.querySelector('img')?.alt || '';
+  lbTitle.textContent = btn.dataset.title;
+  lb.showModal();
+  lenis?.stop();
 });
+lbImg.addEventListener('error', () => { if (lb.open) lbTitle.textContent = "This picture didn't load. Close it and try again."; });
 lb.addEventListener('close', () => lenis?.start());
 lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
 
@@ -479,8 +483,9 @@ async function init3D() {
     }, { rootMargin: '600px 0px' });
     io.observe(proofEl);
   }
-  if ('requestIdleCallback' in window) requestIdleCallback(loadCards, { timeout: 4000 });
-  else setTimeout(loadCards, 2500);
+  const idleLoad = () => { if (!root.hasAttribute('data-picked')) loadCards(); }; // a pick hides the walk
+  if ('requestIdleCallback' in window) requestIdleCallback(idleLoad, { timeout: 4000 });
+  else setTimeout(idleLoad, 2500);
   const FLIGHT_START = -2; // first card's z
   function layoutCards() {
     const small = isSmall();
@@ -503,11 +508,11 @@ async function init3D() {
 
   if (!reduced) {
     gsap.to(S, { intro: 0, duration: 2.4, ease: 'power3.inOut', delay: 0.2 });
-    gsap.from(['.hero-top', '.hero-studio', '.scroll-cue'], { y: 20, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.07, delay: 1.2 });
+    gsap.from(['.hero-top', '.hero-studio'], { y: 20, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.07, delay: 1.2 });
 
     gsap.to(S, { scatter: 1, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to(S, { shape: 1, ease: 'none', scrollTrigger: {
-      // wait until the intro buttons have scrolled clear of the knot before it grows
+      // wait until the picker has scrolled clear of the knot before it grows
       trigger: '.proof', scrub: true, invalidateOnRefresh: true,
       start: () => (window.innerWidth >= 960 ? 'top 35%' : 'top 12%'),
       end: () => (window.innerWidth >= 960 ? 'center center' : 'top -20%'),
@@ -531,9 +536,9 @@ async function init3D() {
   }
 
   // stop rendering once the solid sections cover the canvas
-  // pause rendering while the solid archive section fully covers the canvas
-  const archiveEl = document.querySelector('.archive');
-  const covered = () => archiveEl.getBoundingClientRect().top <= 0;
+  // pause rendering while the solid work sections fully cover the canvas
+  const viewEl = document.getElementById('view');
+  const covered = () => viewEl.getBoundingClientRect().top <= 0;
 
   /* ---------- Input ---------- */
   window.addEventListener('pointermove', (e) => {
@@ -562,15 +567,22 @@ async function init3D() {
     const t = clock.getElapsedTime();
     uTime.value = reduced ? 0 : t;
 
-    const f = S.flight;
+    const picked = root.hasAttribute('data-picked');          // the knot and the walk belong to the full page
+    const f = picked ? 0 : S.flight;
     const enter = Math.min(1, f * 6);            // first ~15% of flight: shape leaves, cards arrive
 
     // particles
     particles.mat.uniforms.uScatter.value = Math.min(1, S.intro + S.scatter);
     particles.mat.uniforms.uAlpha.value = (1 - S.scatter * 0.55) * (1 - ease(enter) * 0.75);
 
+    // animations off: the word scrolls away with the page and the knot waits for its own section
+    if (reduced) {
+      particles.points.position.y = (window.scrollY / window.innerHeight) * visible(0).h;
+      S.shape = proofEl && proofEl.getBoundingClientRect().top < window.innerHeight * 0.2 ? 1 : 0;
+    }
+
     // chrome shape
-    const sv = ease(S.shape) * (1 - ease(Math.min(1, f * 14)));
+    const sv = picked ? 0 : ease(S.shape) * (1 - ease(Math.min(1, f * 14)));
     const vis = visible(0);
     const wide = window.innerWidth >= 960;
     // phones: no room beside the stats, so the shape sits out
@@ -599,5 +611,5 @@ async function init3D() {
     renderer.render(scene, camera);
   }
   gsap.ticker.add(frame);
-  if (reduced) { S.intro = 0; S.shape = 1; }
+  if (reduced) S.intro = 0;
 }

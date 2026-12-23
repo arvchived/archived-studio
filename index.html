@@ -50,8 +50,8 @@
     <div class="nav-inner">
       <nav class="nav-left" aria-label="Main">
         <ul>
-          <li><a href="#work">work</a></li>
-          <li><a href="#websites">websites</a></li>
+          <li><a href="?for=everything" data-pick="everything">work</a></li>
+          <li><a href="?for=websites" data-pick="websites">websites</a></li>
           <li><a href="#services">rates</a></li>
         </ul>
       </nav>
@@ -64,8 +64,8 @@
     </div>
     <nav class="nav-menu" id="nav-menu" aria-label="Menu" hidden>
       <ul>
-        <li><a href="#work">work</a></li>
-        <li><a href="#websites">websites</a></li>
+        <li><a href="?for=everything" data-pick="everything">work</a></li>
+        <li><a href="?for=websites" data-pick="websites">websites</a></li>
         <li><a href="#plans">website plans</a></li>
         <li><a href="#services">rates</a></li>
         <li><a href="#contact">contact</a></li>
@@ -85,19 +85,20 @@
         <span class="hero-fallback">archived</span>
         <span class="hero-studio">studio</span>
       </div>
-      <p class="scroll-cue" aria-hidden="true">scroll</p>
     </section>
 
-    <section class="intro" aria-labelledby="intro-title">
-      <div class="intro-inner">
-        <h2 id="intro-title" class="intro-tag">graphics for games people actually play.</h2>
-        <div class="intro-side">
-          <p class="intro-copy">Thumbnails, icons, posters and launch art for Roblox games, plus websites to show them off. Based in Milwaukee, working with studios anywhere.</p>
-          <div class="actions">
-            <a class="btn btn-solid" href="#work">see the work</a>
-            <a class="btn btn-line" href="#contact">start a project</a>
-          </div>
-        </div>
+    <!-- PICKER: choose what you came for. The cards are built from work.js -->
+    <section id="pick" class="pick" aria-labelledby="pick-title" tabindex="-1">
+      <div class="pick-inner">
+        <p class="pick-note" id="pick-note" role="status" hidden>That link points to a section that isn't here. Pick one of these instead.</p>
+        <header class="pick-head">
+          <h2 id="pick-title">what do you need?</h2>
+          <p>Pick one to see that work and its prices.</p>
+        </header>
+        <ul class="pick-list" id="pick-list" role="list">
+          <li class="pick-fallback">The work didn't load. Refresh the page, or message me on Instagram: <a href="https://www.instagram.com/noticedyaa/" rel="noopener">@noticedyaa</a>.</li>
+        </ul>
+        <p class="pick-all" id="pick-all" hidden>Just looking? <a class="btn btn-line" href="?for=everything" data-pick="everything">see everything</a></p>
       </div>
     </section>
 
@@ -121,104 +122,47 @@
         <p class="flight-title" aria-hidden="true">walk the archive</p>
         <div class="flight-foot">
           <p class="flight-caption" aria-hidden="true"><span class="fc-count">1 of 8</span><span class="fc-name">Season 5 launch banner</span></p>
-          <a class="flight-skip" href="#work">skip to the gallery <span aria-hidden="true">↓</span></a>
+          <a class="flight-skip" href="?for=everything" data-pick="everything">skip to the gallery <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <section id="work" class="archive" aria-labelledby="work-title">
+    <!-- Switch buttons: stay on screen from here down, the yellow one is what you're looking at -->
+    <nav class="tabs" id="tabs" aria-label="Choose what to see" hidden><ul id="tabs-list" role="list"></ul></nav>
+
+    <section class="view" id="view" tabindex="-1" aria-labelledby="view-title">
       <div class="wrap">
-        <p class="runner"><span>archived studio</span><span>01 / the archive</span></p>
-        <header class="sec-head">
-          <h2 id="work-title">the archive</h2>
-          <p>Work for RH2: The Journey and other Roblox projects. Select any piece to see it full size.</p>
-        </header>
-
-        <h3 class="group-title">game thumbnails</h3>
-        <p class="group-note">16:9, built to win the click on the Roblox discover page and YouTube.</p>
-        <ul class="grid grid-thumbs">
-          <li><button class="piece" data-full="work/thumb-season5-toronto.webp" data-title="Season 5 launch banner, RH2: The Journey"><span class="frame"><img src="work/thumb-season5-toronto.webp" srcset="work/thumb-season5-toronto-sm.webp 960w, work/thumb-season5-toronto.webp 1920w" sizes="(min-width: 1100px) 620px, 100vw" alt="Season 5 launch banner with three RH2 players and the Toronto logo on yellow" width="1920" height="1080" loading="lazy" draggable="false"></span><span class="piece-cap"><b>Season 5 launch banner</b><span>RH2: The Journey</span></span></button></li>
-          <li><button class="piece" data-full="work/thumb-nathan-smith.webp" data-title="Nathan Smith player feature, RH2: The Journey"><span class="frame"><img src="work/thumb-nathan-smith-sm.webp" srcset="work/thumb-nathan-smith-sm.webp 960w, work/thumb-nathan-smith.webp 1920w" sizes="(min-width: 1100px) 400px, (min-width: 720px) 50vw, 100vw" alt="Nathan Smith holding a basketball over a distressed blue and black backdrop" width="1920" height="1080" loading="lazy" draggable="false"></span><span class="piece-cap"><b>Nathan Smith player feature</b><span>RH2: The Journey</span></span></button></li>
-          <li><button class="piece" data-full="work/thumb-get-into-the-spirit.webp" data-title="Get Into the Spirit, Halloween event"><span class="frame"><img src="work/thumb-get-into-the-spirit-sm.webp" srcset="work/thumb-get-into-the-spirit-sm.webp 960w, work/thumb-get-into-the-spirit.webp 1920w" sizes="(min-width: 1100px) 400px, (min-width: 720px) 50vw, 100vw" alt="Get Into the Spirit Halloween thumbnail with three costumed characters on orange" width="1920" height="1080" loading="lazy" draggable="false"></span><span class="piece-cap"><b>Get Into the Spirit</b><span>Halloween event</span></span></button></li>
-          <li><button class="piece" data-full="work/thumb-trick-or-treat.webp" data-title="Trick or Treat, Halloween event"><span class="frame"><img src="work/thumb-trick-or-treat-sm.webp" srcset="work/thumb-trick-or-treat-sm.webp 960w, work/thumb-trick-or-treat.webp 1920w" sizes="(min-width: 1100px) 400px, (min-width: 720px) 50vw, 100vw" alt="Trick or Treat thumbnail with three costumed characters on a couch by candlelight" width="1920" height="1080" loading="lazy" draggable="false"></span><span class="piece-cap"><b>Trick or Treat</b><span>Halloween event</span></span></button></li>
-          <li><button class="piece" data-full="work/thumb-season5-intro.webp" data-title="Season 5 player intro, RH2: The Journey"><span class="frame"><img src="work/thumb-season5-intro-sm.webp" srcset="work/thumb-season5-intro-sm.webp 960w, work/thumb-season5-intro.webp 1920w" sizes="(min-width: 1100px) 400px, (min-width: 720px) 50vw, 100vw" alt="Collage introducing a Toronto player for RH2 Season 5" width="1920" height="1080" loading="lazy" draggable="false"></span><span class="piece-cap"><b>Season 5 player intro</b><span>RH2: The Journey</span></span></button></li>
-        </ul>
-
-        <div class="split">
-          <div>
-            <h3 class="group-title">game icons</h3>
-            <p class="group-note">512 × 512, readable at the size of a thumbnail on a phone.</p>
-            <ul class="grid grid-icons">
-              <li><button class="piece" data-full="work/icon-smith-point-guard.webp" data-title="Smith, point guard icon"><span class="frame"><img src="work/icon-smith-point-guard.webp" alt="Square icon of Nathan Smith dribbling, labelled point guard" width="512" height="512" loading="lazy" draggable="false"></span><span class="piece-cap"><b>Smith, point guard</b><span>Player icon</span></span></button></li>
-              <li><button class="piece" data-full="work/icon-happy-halloween.webp" data-title="Happy Halloween icon"><span class="frame"><img src="work/icon-happy-halloween.webp" alt="Square Halloween icon with a caped character in a dark city" width="512" height="512" loading="lazy" draggable="false"></span><span class="piece-cap"><b>Happy Halloween</b><span>Event icon</span></span></button></li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="group-title">posters</h3>
-            <p class="group-note">4:5, for socials and announcements.</p>
-            <ul class="grid grid-posters">
-              <li><button class="piece" data-full="work/poster-next-journey.webp" data-title="On to the next journey, Season 5 poster"><span class="frame"><img src="work/poster-next-journey-sm.webp" srcset="work/poster-next-journey-sm.webp 768w, work/poster-next-journey.webp 1080w" sizes="(min-width: 900px) 280px, 100vw" alt="On to the Next Journey poster with four RH2 players under a large red headline" width="1080" height="1350" loading="lazy" draggable="false"></span><span class="piece-cap"><b>On to the next journey</b><span>Season 5 poster</span></span></button></li>
-            </ul>
+        <h2 id="view-title">the work.</h2>
+        <p id="view-text"></p>
+        <div class="view-empty" id="empty" hidden>
+          <p><b>nothing here yet.</b> Tell me what you need and I'll quote it, or look at everything else.</p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#contact">start a project</a>
+            <a class="btn btn-line" href="?for=everything" data-pick="everything">see everything</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="websites" class="sites" aria-labelledby="sites-title">
+    <section id="work" class="archive" aria-label="Art">
+      <div class="wrap" id="art"></div>
+    </section>
+
+    <section id="websites" class="sites" aria-label="Websites">
       <div class="wrap">
-        <p class="runner"><span>archived studio</span><span>02 / websites</span></p>
-        <header class="sec-head sec-head-split">
-          <h2 id="sites-title">websites</h2>
-          <p>Sites built by the studio. Every new launch gets added here.</p>
-        </header>
-        <ul class="site-list">
-          <li class="site">
-            <div class="site-frame" aria-hidden="true">
-              <div class="site-bar"><i></i><i></i><i></i><span>archived-studio.vercel.app</span></div>
-              <img class="site-shot" src="work/site-archived-studio.webp" alt="" width="800" height="450" loading="lazy">
-            </div>
-            <div class="site-body">
-              <h3>archived studio</h3>
-              <p>This site. A particle intro, a chrome centerpiece that follows your cursor, and a scroll-driven flight through the archive.</p>
-              <p class="site-tech">Three.js, GSAP, Lenis, Vercel</p>
-              <a class="text-link" href="#top">You're on it</a>
-            </div>
-          </li>
-          <li class="site">
-            <div class="site-frame" aria-hidden="true">
-              <div class="site-bar"><i></i><i></i><i></i><span>elev8barbershop.com</span></div>
-              <img class="site-shot" src="work/site-elev8.webp" alt="" width="800" height="450" loading="lazy">
-            </div>
-            <div class="site-body">
-              <h3>elev8 barbershop</h3>
-              <p>A full site for a West Allis barbershop: a particle ELEV8 logo, cuts that turn from black and white to color as you scroll, and Book buttons that go straight to each barber's Booksy.</p>
-              <p class="site-tech">Three.js, GSAP, Supabase, Vercel</p>
-              <a class="text-link" href="https://elev8barbershop.com" target="_blank" rel="noopener">Visit the site</a>
-            </div>
-          </li>
-          <li class="site">
-            <div class="site-frame" aria-hidden="true">
-              <div class="site-bar"><i></i><i></i><i></i><span>finish-line-ged.vercel.app</span></div>
-              <img class="site-shot" src="work/site-finish-line-ged.webp" alt="" width="800" height="450" loading="lazy">
-            </div>
-            <div class="site-body">
-              <h3>finish line ged</h3>
-              <p>A free Wisconsin GED study site: lessons from the basics up, timed practice tests, the civics test, and flash cards two people can play together.</p>
-              <p class="site-tech">HTML, CSS, JavaScript, Vercel</p>
-              <a class="text-link" href="https://finish-line-ged.vercel.app" target="_blank" rel="noopener">Visit the site</a>
-            </div>
-          </li>
+        <h3 class="group-title" id="sites-title" hidden>websites</h3>
+        <ul class="site-list" id="site-list" role="list">
           <li class="site site-open">
             <div class="site-body">
               <p class="site-price">from <b>$80</b> + $20 / month</p>
-              <h3>your game's site could go here</h3>
-              <p>Launch pages, update logs, creator portfolios. Standard or 3D, deployed and kept running for you.</p>
+              <h3>your site could go here</h3>
+              <p>For shops, services, games and creators. Simple, 3D or booking, kept running for you.</p>
               <a class="text-link" href="#plans">See the plans</a>
             </div>
           </li>
         </ul>
 
-        <div class="plans" id="plans">
+        <div class="plans" id="plans" data-prices="plans">
           <header class="plans-head">
             <h3>website plans</h3>
             <p>One build price, then one flat monthly price that keeps it online, secure and up to date. No per-booking fees, no contracts. Stop the monthly anytime.</p>
@@ -303,7 +247,7 @@
 
     <section id="services" class="services" aria-labelledby="services-title">
       <div class="wrap">
-        <p class="runner"><span>archived studio</span><span>03 / rates</span></p>
+        <p class="runner"><span>archived studio</span><span>rates</span></p>
         <header class="rates-head">
           <h2 id="services-title">the rate card</h2>
           <p>Flat prices, no surprises. Not sure what you need? Send the details and I'll quote it.</p>
@@ -315,10 +259,10 @@
           <li><span class="flow-n" aria-hidden="true">3</span><div><b>you get the files</b><p>Final graphics ready to post, or your website live with a link to share.</p></div></li>
         </ol>
 
-        <div class="menu">
+        <div class="menu" id="menu">
           <div class="menu-bar"><span>rate card</span><span>effective 2026, prices in usd</span></div>
           <div class="menu-cols">
-            <section class="menu-col" aria-labelledby="m-game">
+            <section class="menu-col" data-prices="game" aria-labelledby="m-game">
               <h3 id="m-game">game graphics</h3>
               <div class="deal">
                 <span class="deal-tag">best value</span>
@@ -330,7 +274,7 @@
                 <div class="item"><dt>thumbnail or icon</dt><dd class="lead" aria-hidden="true"></dd><dd class="price"><b>$15</b> each</dd><dd class="desc">Either one on its own.</dd></div>
               </dl>
             </section>
-            <section class="menu-col" aria-labelledby="m-design">
+            <section class="menu-col" data-prices="design" aria-labelledby="m-design">
               <h3 id="m-design">design</h3>
               <dl class="items">
                 <div class="item"><dt>graphic designs</dt><dd class="lead" aria-hidden="true"></dd><dd class="price"><b>$20</b> each</dd><dd class="desc">Posters and announcements. Send the details and I'll design it.</dd></div>
@@ -339,7 +283,7 @@
                 <div class="item"><dt>clothing designs</dt><dd class="lead" aria-hidden="true"></dd><dd class="price"><b>$40</b> bundle</dd><dd class="desc">A bundle of designs for your drop.</dd></div>
               </dl>
             </section>
-            <section class="menu-col" aria-labelledby="m-web">
+            <section class="menu-col" data-prices="websites" aria-labelledby="m-web">
               <h3 id="m-web">websites</h3>
               <dl class="items">
                 <div class="item"><dt>simple site</dt><dd class="lead" aria-hidden="true"></dd><dd class="price"><b>$80</b> + $20/mo</dd><dd class="desc">A clean, fast site, built and kept running.</dd></div>
@@ -361,7 +305,7 @@
     <section class="about" aria-labelledby="about-title">
       <div class="wrap about-inner">
         <div>
-          <p class="runner runner-solo">04 / origin</p>
+          <p class="runner runner-solo">origin</p>
           <h2 id="about-title">about the studio</h2>
         </div>
         <div>
@@ -374,7 +318,7 @@
 
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <p class="runner"><span>archived studio</span><span>05 / reply card</span></p>
+        <p class="runner"><span>archived studio</span><span>reply card</span></p>
         <h2 id="contact-title">let's build something.</h2>
         <p class="contact-lede">Need a website for your business, a logo or flyer, or art for your game? Fill in the card and I'll get back to you within a day, by email or text, whichever you pick.</p>
         <div class="contact-grid">
@@ -437,8 +381,8 @@
         <nav class="foot-col" aria-label="Footer">
           <p class="foot-h">site</p>
           <ul>
-            <li><a href="#work">the archive</a></li>
-            <li><a href="#websites">websites</a></li>
+            <li><a href="?for=everything" data-pick="everything">all the work</a></li>
+            <li><a href="?for=websites" data-pick="websites">websites</a></li>
             <li><a href="#services">rate card</a></li>
             <li><a href="#contact">reply card</a></li>
           </ul>
@@ -485,6 +429,10 @@
       </div>
     </div>
   </footer>
+
+  <!-- work.js = the list of work and sections (edit this one). sections.js = shows it. -->
+  <script src="work.js"></script>
+  <script src="sections.js"></script>
 
   <dialog id="lightbox" aria-labelledby="lb-title">
     <form method="dialog"><button class="lb-close" aria-label="Close">close</button></form>
