@@ -50,12 +50,32 @@ if (!reduced) {
 
 /* ---------- Nav state ---------- */
 const nav = document.querySelector('.nav');
+const menu = document.getElementById('nav-menu');
+const menuBtn = document.querySelector('.nav-toggle');
 // tuck the header away while scrolling down, bring it back on any scroll up
 ScrollTrigger.create({
   start: 0, end: 'max',
-  onUpdate: (s) => nav.classList.toggle('hide', s.direction === 1 && s.scroll() > window.innerHeight * 0.8),
+  onUpdate: (s) => nav.classList.toggle('hide', menu.hidden && s.direction === 1 && s.scroll() > window.innerHeight * 0.8),
 });
 nav.addEventListener('focusin', () => nav.classList.remove('hide'));
+
+/* ---------- Phone menu (under 860px, where the header links are hidden) ---------- */
+function setMenu(open) {
+  menu.hidden = !open;
+  menuBtn.setAttribute('aria-expanded', String(open));
+}
+menuBtn.hidden = false;
+menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !nav.contains(e.target)) setMenu(false); });
+nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
+window.matchMedia('(min-width: 861px)').addEventListener('change', () => setMenu(false));
+
+/* ---------- Plan buttons pick the matching option on the reply card ---------- */
+document.querySelectorAll('[data-topic]').forEach((a) => {
+  a.addEventListener('click', () => { document.getElementById('f-topic').value = a.dataset.topic; });
+});
 
 /* ---------- Watermark tile (used over every image) ---------- */
 async function makeWatermarkTile() {
@@ -486,7 +506,12 @@ async function init3D() {
     gsap.from(['.hero-top', '.hero-studio', '.scroll-cue'], { y: 20, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.07, delay: 1.2 });
 
     gsap.to(S, { scatter: 1, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to(S, { shape: 1, ease: 'none', scrollTrigger: { trigger: '.proof', start: 'top 90%', end: 'center center', scrub: true } });
+    gsap.to(S, { shape: 1, ease: 'none', scrollTrigger: {
+      // wait until the intro buttons have scrolled clear of the knot before it grows
+      trigger: '.proof', scrub: true, invalidateOnRefresh: true,
+      start: () => (window.innerWidth >= 960 ? 'top 35%' : 'top 12%'),
+      end: () => (window.innerWidth >= 960 ? 'center center' : 'top -20%'),
+    } });
     gsap.to(S, {
       flight: 1, ease: 'none',
       scrollTrigger: {

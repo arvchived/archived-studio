@@ -115,6 +115,34 @@ main, .nav, .foot { position: relative; z-index: 1; }
   .nav-cta { padding: 0 14px; font-size: .82rem; min-height: 38px; }
 }
 
+/* phone menu: drops out of the header pill */
+.nav-toggle { display: none; }
+.nav-toggle[hidden], .nav-menu[hidden] { display: none !important; }
+.nav-menu { display: none; }
+@media (max-width: 860px) {
+  .nav-cta { min-height: 44px; }
+  .nav-logo { line-height: 44px; }
+  .nav-toggle {
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+    background: transparent; color: var(--paper); cursor: pointer; transition: background .2s;
+  }
+  .nav-toggle:hover, .nav-toggle[aria-expanded="true"] { background: rgba(232,235,241,.1); }
+  .nav-toggle i, .nav-toggle i::before { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .2s ease-out; }
+  .nav-toggle i { transform: translateY(-3px); }
+  .nav-toggle i::before { content: ""; transform: translateY(6px); }
+  .nav-toggle[aria-expanded="true"] i { transform: rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] i::before { transform: rotate(-90deg); }
+  .nav-menu {
+    display: block; margin-top: 8px; padding: 8px; border-radius: 26px; border: 1px solid var(--line-dark);
+    background: rgba(12, 19, 34, 0.96); box-shadow: 0 18px 40px rgba(0,0,0,.4);
+  }
+  .nav .nav-menu ul { display: grid; gap: 0; align-items: stretch; }
+  .nav-menu a { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 18px; text-decoration: none; font: 600 1rem var(--f); text-transform: lowercase; }
+  .nav-menu a:hover { background: rgba(232,235,241,.08); }
+}
+@media (max-width: 680px) { .nav-inner { height: 54px; padding-right: 5px; } .nav-right { gap: 2px; } }
+@media (max-width: 379px) { .nav-inner { gap: 6px; padding-left: 12px; } .nav-cta { padding: 0 11px; font-size: .76rem; } .nav-logo { font-size: 1.2rem; } }
+
 /* ---------- Buttons ---------- */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn {
@@ -500,3 +528,18 @@ dialog#lightbox::backdrop { background: rgba(8, 12, 22, .92); backdrop-filter: b
 .plan-cta { margin-top: 18px; justify-content: center; width: 100%; }
 .plan .btn-line { color: var(--paper); border-color: rgba(232,235,241,.4); }
 .plans-note { margin: 28px 0 0; color: #AEB5C4; text-align: center; }
+
+/* ---------- Phone tap targets: 44px tall, extra height tucked into the spacing around them ---------- */
+@media (max-width: 860px) {
+  .text-link { display: inline-block; padding-block: 11px; margin-block: -5px -11px; }
+  .item .desc .text-link { margin-block: -11px; }
+  .plans-note .text-link { margin-block: -11px; }
+  .flight-skip { padding-block: 11px; }
+  .direct dd a, .pol-intro a { display: inline-block; padding-block: 11px; margin-block: -11px; }
+  .foot-col ul { gap: 0; }
+  .foot-col li { display: flex; align-items: center; min-height: 44px; }
+  .foot-col a, .foot-bottom a { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot-bottom { align-items: center; }
+  .lb-close { min-height: 44px; }
+  .field input, .field select { min-height: 44px; }
+}
