@@ -71,6 +71,11 @@ const watermark = makeWatermarkTile().then((c) => {
   c.toBlob((file) => { if (file) root.style.setProperty('--wm', `url(${URL.createObjectURL(file)})`); });
   return c;
 });
+// the signature on a picture catches the light once, when it comes into view
+const light = new IntersectionObserver((seen) => seen.forEach((s) => { if (s.isIntersecting) { s.target.classList.add('lit'); light.unobserve(s.target); } }), { threshold: 0.6 });
+const watchPictures = () => document.querySelectorAll('.frame:not(.lit)').forEach((f) => light.observe(f));
+watchPictures();
+window.addEventListener('section:change', watchPictures);
 document.addEventListener('contextmenu', (e) => { if (e.target.closest('.frame')) e.preventDefault(); });
 
 /* ---------- Lightbox ---------- */

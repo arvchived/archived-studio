@@ -351,9 +351,12 @@ html:not(.js) .flight, .no-webgl .flight, .reduced .flight { display: none; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 1px 2px rgba(0,0,0,.6));
   opacity: .85;
-  animation: sheen 5s linear infinite;
 }
-@keyframes sheen { to { background-position: -250% 0; } }
+/* the light runs across the signature once when a picture comes into view, and again when you point at it */
+.frame.lit::after { animation: sheen 2.6s ease-in-out; }
+.piece:is(:hover, :focus-visible) .frame::after { animation: sheen-again 2.6s ease-in-out; }
+@keyframes sheen { to { background-position: 166.67% 0; } }
+@keyframes sheen-again { to { background-position: 166.67% 0; } }
 
 /* ---------- Websites ---------- */
 .sites { background: var(--ink); padding: clamp(80px, 12vw, 160px) 0; }
