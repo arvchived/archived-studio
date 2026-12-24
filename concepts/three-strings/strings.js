@@ -121,14 +121,16 @@ $('days').innerHTML=D.map((d,i)=>`<input type="radio" name="day" id="d-${i}" val
 const NEAR=/^53[012]\d\d$/,bad=(i,m)=>{put(i+'E',m);m?$(i).setAttribute('aria-invalid','true'):$(i).removeAttribute('aria-invalid');return m};
 $('zip').addEventListener('input',()=>{const z=$('zip'),v=z.value.replace(/\D/g,'').slice(0,5);if(v!==z.value)z.value=v;bad('zip','');put('zipH',v.length<5?'':NEAR.test(v)?'In range. No travel charge.':'Outside my usual area. I may still come, and I\'ll quote travel when I call.')});
 for(const i of['nm','ph'])$(i).addEventListener('input',()=>bad(i,''));
+let sentAt=0;
 const digits=()=>$('ph').value.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
 $('form').addEventListener('submit',e=>{e.preventDefault();
  const x=[['nm',$('nm').value.trim()?'':'Add your name so I know who to ask for.'],['ph',digits().length===10?'':'Add a 10-digit number so I can call you.'],['zip',$('zip').value.length===5?'':'Add your 5-digit ZIP so I can plan the drive.']].filter(([i,m])=>bad(i,m));
  if(x.length){$(x[0][0]).focus();return}
  const q=n=>document.querySelector(`[name=${n}]:checked`).value,p=digits();
  put('doneP',`${$('nm').value.trim()}, I'd call (${p.slice(0,3)}) ${p.slice(3,6)}-${p.slice(6)} to confirm ${q('day')}, in the ${q('tm')}. You asked for: ${visit}.`);
- $('form').style.display='none';$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})});
-$('again').addEventListener('click',()=>{$('form').style.display='';$('done').hidden=true;$('nm').focus()});
+ sentAt=performance.now();$('form').style.display='none';$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})});
+$('again').addEventListener('click',()=>{if(performance.now()-sentAt<700)return; /* the second half of a double tap on the send button */
+ $('form').style.display='';$('done').hidden=true;$('nm').focus()});
 
 /* ---------- menu ---------- */
 const open=v=>{$('nav').classList.toggle('open',v);$('menu').setAttribute('aria-expanded',v)};

@@ -99,7 +99,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 #price .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px);align-items:start}
 .ask{display:grid;gap:36px;margin-top:36px}.ask legend{font-weight:700;font-size:20px;margin-bottom:12px}
 .opts{display:flex;flex-wrap:wrap;gap:10px;position:relative}
-.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px;scroll-margin-bottom:200px}
 .opts label{min-height:52px;display:flex;align-items:center;gap:10px;padding:10px 20px;border:2px solid #948B8E;border-radius:4px;font-weight:500;cursor:pointer;line-height:1.25;transition:background .15s,border-color .15s}
 .opts label:hover{border-color:var(--ink);background:#F6F2F3}
 .opts input:checked+label{background:var(--felt);border-color:var(--felt);color:#fff;font-weight:700}
