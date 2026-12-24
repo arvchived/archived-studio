@@ -58,22 +58,22 @@
   });
 
   /* ---------- One piece of work ---------- */
-  function pieceCard(w) {
+  function pieceCard(w, now) {
     const k = KINDS[w.kind];
     const title = w.note ? `${w.title}, ${w.note}` : w.title;
     return el('li', {},
       el('button', { class: 'piece', type: 'button', 'data-full': `work/${w.file}.webp`, 'data-title': title, 'data-w': k.w, 'data-h': k.h },
-        el('span', { class: 'frame' }, picture({ ...copies(w.file, k), alt: w.describe || w.title, loading: 'lazy' }, 'picture not available')),
+        el('span', { class: 'frame' }, picture({ ...copies(w.file, k), alt: w.describe || w.title, ...when(now) }, 'picture not available')),
         el('span', { class: 'piece-cap' }, el('b', {}, w.title), w.note ? el('span', {}, w.note) : null)));
   }
 
   // a website: one large picture and a short story (the problem, the idea, what changed). The words are in work.js
-  function siteCard(w) {
+  function siteCard(w, now) {
     const outside = /^https?:/.test(w.link || '');
     return el('li', { class: `site site-told${w.big ? ' site-big' : ''}` },
       w.file ? el('div', { class: 'site-frame' },
         el('div', { class: 'site-bar', 'aria-hidden': 'true' }, el('i'), el('i'), el('i'), el('span', {}, w.address || '')),
-        picture({ ...copies(w.file, SITE, w.big ? { sizes: '(min-width: 1200px) 720px, (min-width: 900px) 572px, calc(100vw - 34px)' } : {}), class: 'site-shot', alt: w.describe || '', loading: 'lazy' }, 'picture not available')) : null,
+        picture({ ...copies(w.file, SITE, w.big ? { sizes: '(min-width: 1200px) 720px, (min-width: 900px) 572px, calc(100vw - 34px)' } : {}), class: 'site-shot', alt: w.describe || '', ...when(now) }, 'picture not available')) : null,
       el('div', { class: 'site-body' },
         el('h3', {}, w.title),
         w.about ? el('p', { class: 'site-about' }, w.about) : null,
@@ -81,6 +81,8 @@
         w.link ? el('a', { class: 'btn btn-line site-go', href: w.link, target: outside && '_blank', rel: outside && 'noopener' }, w.linkText || 'Visit the site', el('span', { class: 'sr-only' }, outside ? `: ${w.title} (opens in a new tab)` : `: ${w.title}`)) : null,
         w.madeWith ? el('p', { class: 'site-tech' }, `Made with ${w.madeWith}`) : null));
   }
+
+  const when = (now) => (now ? { fetchpriority: 'high' } : { loading: 'lazy' });
 
   /* ---------- Picker cards and switch buttons ---------- */
   function pickPicture(file) {
@@ -112,6 +114,7 @@
 
   /* ---------- Everything below the picker. Runs as soon as the whole page has been read ---------- */
   function theRest() {
+  root.classList.add('ready'); // styles.css keeps the parts under the picker out of sight until now, so nothing is seen in the wrong place
   $('tabs-list').replaceChildren(
     el('li', {}, el('a', { class: 'tab-start', href: './', 'data-pick': '' }, el('span', { 'aria-hidden': 'true' }, '↑'), 'start')),
     ...[...sections, { id: ALL, button: data.everything.button }].map((s) => el('li', {}, el('a', { href: href(s.id), 'data-pick': s.id }, s.button))));
@@ -130,12 +133,14 @@
 
     // art, grouped by shape; groups with nothing in them don't appear
     const order = Object.keys(KINDS).sort((a, b) => (b === s?.showFirst) - (a === s?.showFirst));
+    // the first picture of a picked section loads right away, the rest wait until they're near the screen
+    const lead = order.map((kind) => work.find((w) => w.kind === kind)).find(Boolean) || work[0];
     const groups = order.map((kind) => {
       const items = work.filter((w) => w.kind === kind);
       if (!items.length) return null;
       const n = items.length;
       const own = s?.groupNames?.[kind];
-      const grid = el('ul', { class: `grid grid-${kind}`, role: 'list' }, ...items.map(pieceCard));
+      const grid = el('ul', { class: `grid grid-${kind}`, role: 'list' }, ...items.map((w) => pieceCard(w, s && w === lead)));
       if (kind === 'thumbnail') {
         // fill every row: halves first, then thirds
         const halves = n === 1 ? 1 : [0, 4, 2][n % 3];
@@ -153,7 +158,7 @@
     const sites = work.filter((w) => w.kind === 'website');
     const siteList = $('site-list');
     siteList.querySelectorAll('.site:not(.site-open)').forEach((n) => n.remove());
-    siteList.prepend(...sites.map(siteCard));
+    siteList.prepend(...sites.map((w) => siteCard(w, s && w === lead)));
     siteList.classList.toggle('even', sites.filter((w) => !w.big).length % 2 === 0);
     siteList.hidden = !sites.length;
     $('sites-title').hidden = !sites.length || !groups.length; // only needed when it follows the art
