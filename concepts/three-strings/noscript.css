@@ -1,0 +1,2 @@
+/* scripts off: hide the parts that need them */
+.keys,#curve,#month,.art,.panel,#auto,#auto2,#strings,#menu{display:none!important}nav{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap}
