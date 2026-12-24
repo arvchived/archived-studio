@@ -486,7 +486,7 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
     wake(4800); // opening and settling together stay under 5 seconds
     root.classList.add('live');
     if (window.scrollY < view.h * 0.25) {
-      gsap.timeline().to(S, { loose: 0.46, duration: 0.8, ease: 'power2.out' }).to(S, { loose: 0, duration: 1.9, ease: 'power3.inOut' });
+      gsap.timeline().to(S, { loose: 0.27, duration: 0.9, ease: 'power2.out' }).to(S, { loose: 0, duration: 1.8, ease: 'power2.inOut' });
     }
   }
 
