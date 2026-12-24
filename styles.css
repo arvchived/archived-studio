@@ -1,4 +1,12 @@
 /* layout: dark ink stage for the 3D, paper pages for the work, cards that look like printed stationery */
+/* ---------- Fonts: kept on this site, so nothing waits for Google. Their open licenses are in /fonts. ---------- */
+@font-face { font-family: "Grenze Gotisch"; src: url("/fonts/grenze-gotisch-500-900.woff2") format("woff2"); font-weight: 500 900; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("/fonts/montserrat-400-900.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+/* Stand-ins: fonts most computers already have, resized to take the same room, so text doesn't jump when the real ones arrive */
+@font-face { font-family: "Montserrat Stand-in"; src: local("Arial"), local("ArialMT"); font-weight: 400 599; size-adjust: 113.7%; ascent-override: 85.1%; descent-override: 22.1%; line-gap-override: 0%; }
+@font-face { font-family: "Montserrat Stand-in"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 900; size-adjust: 109.6%; ascent-override: 88.3%; descent-override: 22.9%; line-gap-override: 0%; }
+@font-face { font-family: "Grenze Stand-in"; src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"); font-weight: 500 900; size-adjust: 87.9%; ascent-override: 125.1%; descent-override: 43.2%; line-gap-override: 0%; }
+
 :root {
   --ink: #0C1322;
   --ink-2: #16203A;
@@ -16,8 +24,8 @@
   --ok: #2DBE6C;
   --err: #B01F33;
 
-  --f: "Montserrat", "Gotham", "Helvetica Neue", Arial, sans-serif;  /* Gotham stand-in for all information */
-  --f-black: "Grenze Gotisch", "UnifrakturCook", Georgia, serif;     /* blackletter display, always lowercase */
+  --f: "Montserrat", "Montserrat Stand-in", "Helvetica Neue", Arial, sans-serif;  /* Gotham stand-in for all information */
+  --f-black: "Grenze Gotisch", "Grenze Stand-in", Georgia, serif;     /* blackletter display, always lowercase */
 
   --step-0: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
   --step-1: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
