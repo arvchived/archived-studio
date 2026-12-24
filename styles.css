@@ -577,6 +577,8 @@ html:not(.js) .flight, .no-webgl .flight, .reduced .flight { display: none; }
 .field [aria-invalid="true"] { border-color: var(--err); box-shadow: 0 1.5px 0 var(--err); }
 .field textarea[aria-invalid="true"] { box-shadow: 0 0 0 1.5px var(--err); }
 .field-err { font-size: .92rem; font-weight: 600; line-height: 1.45; color: var(--err); }
+.field-note { font-size: .92rem; font-weight: 600; line-height: 1.45; color: var(--slate-dark); }
+.field-note:empty { position: absolute; } /* stays on the page so screen readers hear it change, but takes no room */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .reply-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .reply .btn-solid { background: var(--ink); color: var(--paper); border-radius: 2px; min-width: 190px; }

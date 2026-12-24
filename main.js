@@ -117,8 +117,16 @@ function syncReach() {
   fEmail.required = !phone;
 }
 form.querySelectorAll('input[name="reach"]').forEach((r) => r.addEventListener('change', syncReach));
-window.addEventListener('pageshow', syncReach); // the browser may have kept "phone" picked from before
+window.addEventListener('pageshow', () => { syncReach(); sayWhenFull(); }); // the browser may have kept the answers from before
 syncReach();
+// each box stops at its longest answer (maxlength in index.html). The message box says so when it's full
+const fMsg = document.getElementById('f-msg');
+function sayWhenFull() {
+  const full = fMsg.maxLength > 0 && fMsg.value.length >= fMsg.maxLength - 1; // an emoji counts as two, so the box can stop one short
+  document.getElementById('f-full').textContent = full ? "That's all this card can hold, 3,000 letters. Send it, then email me the rest." : '';
+}
+fMsg.addEventListener('input', sayWhenFull);
+form.addEventListener('reset', () => setTimeout(sayWhenFull)); // after the box is emptied
 sendBtn.disabled = false;
 
 /* What can be wrong with each answer, in plain words. '' means it's fine */
@@ -147,6 +155,22 @@ form.addEventListener('input', (e) => {
 });
 
 let sending = false;
+/* If sending fails, a link carries the card into the visitor's own email instead.
+   Very long email links don't open, so a long message is cut short there and says so. Emoji and accents take extra room in a link. */
+const LINK_LETTERS = 1500, LINK_ROOM = 3000;
+function emailInstead(data, byPhone) {
+  const safe = (text) => encodeURIComponent((text.toWellFormed?.() ?? text).replace(/\r?\n/g, '\r\n'));
+  const letters = [...data.message]; // whole letters, so an emoji is never cut in half
+  const link = (n) => `mailto:${CONTACT_EMAIL}?subject=${safe(`${data.topic} request from ${data.name}`)}&body=${safe([
+    byPhone && `You can text me at ${data.phone}`,
+    letters.slice(0, n).join('').trimEnd(),
+    n < letters.length && '(message cut short, please paste the rest)',
+  ].filter(Boolean).join('\n\n'))}`;
+  let n = Math.min(letters.length, LINK_LETTERS);
+  while (n > 100 && link(n).length > LINK_ROOM) n -= 100;
+  return link(n);
+}
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   if (sending) return; // pressed twice: once is enough
@@ -180,7 +204,7 @@ form.addEventListener('submit', async (e) => {
         // automatic confirmation email to the client (only possible when they gave an email)
         ...(byPhone ? {} : {
           _replyto: data.email,
-          _autoresponse: `Hey ${data.name}, thanks for reaching out to Archived Studio! Your ${data.topic.toLowerCase()} request came through and I'll reply within a day with a quote and next steps. You can check the rate card anytime at ${SITE_URL}/#services. Talk soon, Archived Studio`,
+          _autoresponse: `Hey, thanks for reaching out to Archived Studio! Your ${data.topic.toLowerCase()} request came through and I'll reply within a day with a quote and next steps. You can check the rate card anytime at ${SITE_URL}/#services. Talk soon, Archived Studio`,
         }),
       }),
     });
@@ -191,7 +215,7 @@ form.addEventListener('submit', async (e) => {
   } catch (err) {
     // nothing typed is lost: it stays on the card, and the email link carries it along
     const a = document.createElement('a');
-    a.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${data.topic} request from ${data.name}`)}&body=${encodeURIComponent(data.message)}`;
+    a.href = emailInstead(data, byPhone);
     a.textContent = 'email it to me';
     statusEl.replaceChildren("That didn't send. Your message is still here, so try again or ", a, '.');
     statusEl.dataset.state = 'error';
