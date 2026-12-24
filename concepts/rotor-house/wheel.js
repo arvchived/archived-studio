@@ -4,8 +4,9 @@
 const shop=window.__shop,stage=document.getElementById('stage'),cv=document.getElementById('gl'),g=cv.getContext('2d'),mv=document.getElementById('mv'),mg=mv.getContext('2d'),first=document.getElementById('still');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,lite=calm||!!navigator.connection?.saveData;
 const steps=[...document.querySelectorAll('.step')],tags=[...document.querySelectorAll('.tag')].map(el=>({el,k:el.dataset.p,dn:el.classList.contains('dn'),w:0,h:0,on:false}));
-/* the film: letter, frames to the next stop. HALF adds the in-between set (A00h, A01h ...) */
-const HALF=true,M=HALF?2:1,SEG=[['A',18],['B',18],['C',14],['D',18],['E',16]],STOP=['hero','open','mm11','rotor','shut','mm11'],REST=[0],film=[];
+/* the film: letter, frames to the next stop. HALF adds the in-between set (A00h, A01h ...).
+   Phones skip the in-betweens: on a small screen nobody misses them, and it saves about 3 MB of data */
+const HALF=innerWidth>760,M=HALF?2:1,SEG=[['A',18],['B',18],['C',14],['D',18],['E',16]],STOP=['hero','open','mm11','rotor','shut','mm11'],REST=[0],film=[];
 const nm=(k,i)=>k+String(i).padStart(2,'0');
 SEG.forEach(([k,n],s)=>{film.push(STOP[s]);for(let i=1;i<n*M;i++)film.push(M===1?nm(k,i):i%2?nm(k,i>>1)+'h':nm(k,i/2));REST.push(REST[s]+n*M)});film.push(STOP[5]);
 const CROP=[.20,.20,.56,.44],AHEAD=12*M,KEEP=20*M;   // pad crop inside the full picture; frames unpacked ahead and kept
