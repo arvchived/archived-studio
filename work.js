@@ -170,17 +170,5 @@ window.ARCHIVED = {
       link: '/concepts/three-strings', linkText: 'Tune the page',
       in: ['websites'],
     },
-    {
-      kind: 'website',                     // no picture: people are already looking at it
-      title: 'archived studio',
-      about: "This site. You're on it.",
-      story: [
-        'This site used to show everybody everything, whether they ran a shop or a game.',
-        'Now it asks what you need first, then shows only that work and its prices.',
-      ],
-      link: '#top', linkText: 'Back to the first screen',
-      madeWith: 'Three.js, GSAP and Lenis',
-      in: ['websites'],
-    },
   ],
 };

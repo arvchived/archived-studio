@@ -432,6 +432,8 @@ html:not(.js) .flight, .no-webgl .flight, .reduced .flight { display: none; }
 }
 .site-list.even .site-open { grid-column: 1 / -1; min-height: 0; }
 .site-open { border-style: dashed; background: transparent; justify-content: flex-end; min-height: 300px; }
+.sites-note { margin-top: 24px; color: var(--slate); font-size: .95rem; text-wrap: balance; }
+.site-list[hidden] + .sites-note { display: none; }
 .site-price { color: var(--court) !important; font-weight: 600; }
 .site-price b { font: 900 2.6rem/1 var(--f); letter-spacing: -0.03em; }
 .text-link { color: var(--court); font-weight: 700; text-underline-offset: 5px; margin-top: 6px; justify-self: start; }
