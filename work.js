@@ -161,10 +161,10 @@ window.ARCHIVED = {
       about: 'Concept by Archived Studio. The business is made up.',
       story: [
         "A piano slips out of tune slowly, so it's easy to stop hearing it.",
-        'So this piano tuner\'s page starts out of tune, with letters that print double and strings that sag.',
-        'Slide the two strings until the wobble stops, and the whole page lines up.',
+        "So this piano tuner's page starts out of tune, and the headlines print double.",
+        'Slide the two strings until the wobble stops. The letters line up and the page turns from red to green.',
       ],
-      describe: 'The Three Strings page out of tune: a doubled white headline on red, above three crooked piano strings.',
+      describe: 'The Three Strings page out of tune: a doubled white headline on red, above three piano strings.',
       link: '/concepts/three-strings', linkText: 'Tune the page',
       in: ['websites'],
     },
