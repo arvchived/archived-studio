@@ -12,6 +12,7 @@
 <link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat-400-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/concepts/rotor-house/style.css">
+<noscript><link rel="stylesheet" href="/concepts/rotor-house/noscript.css"></noscript>
 </head>
 <body>
 <a class="skip" href="#story">Skip to content</a>
@@ -81,7 +82,15 @@
 
 <section id="prices"><div class="in">
   <div class="lead"><h2>Prices before wrenches.</h2><p>These are starting prices for most cars, parts and labor included. You get the exact number after the check, and nothing gets fixed until you say yes.</p><p class="small">Sample prices for this demo.</p><img class="kit" src="/concepts/rotor-house/img/kit.webp" width="1200" height="960" loading="lazy" alt="Drilled brake rotor, red caliper and a pair of brake pads"></div>
-  <ul class="menu" id="menu"></ul>
+  <!-- PRICES. Edit them here: name, price, then what's included. -->
+  <ul class="menu" id="menu">
+    <li><h3>Brake check</h3><b>$39</b><p>Wheels off, pads and rotors measured, photos texted.</p></li>
+    <li><h3>Front or rear pads</h3><b>from $169</b><p>New pads, hardware cleaned and greased.</p></li>
+    <li><h3>Pads and rotors</h3><b>from $319</b><p>One axle, new pads and new discs.</p></li>
+    <li><h3>Brake fluid flush</h3><b>$109</b><p>Old fluid out, air bled from every line.</p></li>
+    <li><h3>Caliper replacement</h3><b>from $279</b><p>One caliper, bled and tested.</p></li>
+    <li><h3>Oil and filter</h3><b>$69</b><p>Full synthetic, tires topped off.</p></li>
+  </ul>
 </div></section>
 
 <section id="visit"><div class="in">
@@ -96,6 +105,7 @@
 <section id="book"><div class="in">
   <div class="hrs"><h2>Get it looked at.</h2><p>Pick a day and leave a number. We call to confirm, so there's nothing to pay now.</p>
     <dl><dt>Mon to Fri</dt><dd>7:30 AM to 5:30 PM</dd><dt>Saturday</dt><dd>8 AM to 1 PM</dd><dt>Sunday</dt><dd>Closed, holidays too</dd><dt>Call</dt><dd><a href="tel:+14145550142">(414) 555-0142</a></dd></dl></div>
+  <noscript><p>The booking form needs scripts turned on. To book, call <a href="tel:+14145550142">(414) 555-0142</a>.</p></noscript>
   <form id="form" novalidate>
     <div class="f"><label for="why">What's going on?</label><select id="why"><option value="check">Brake check</option><option value="squeal">Squealing</option><option value="grind">Grinding</option><option value="shake">Shaking</option><option value="pull">Pulling to one side</option><option value="soft">Soft pedal</option><option value="light">Brake light on</option><option value="other">Something else</option></select></div>
     <fieldset><legend>Which day?</legend><div class="opts" id="days"></div></fieldset>

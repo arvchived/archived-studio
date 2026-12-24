@@ -2,6 +2,7 @@
    Pictures are unpacked off the main thread before they're needed, and only the wheel's own area is redrawn. */
 {
 const shop=window.__shop,stage=document.getElementById('stage'),cv=document.getElementById('gl'),g=cv.getContext('2d'),mv=document.getElementById('mv'),mg=mv.getContext('2d'),first=document.getElementById('still');
+const gone=()=>first.hidden=true;first.addEventListener('error',gone);if(first.complete&&!first.naturalWidth)gone(); // no broken-picture icon if the first picture can't load
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,lite=calm||!!navigator.connection?.saveData;
 const steps=[...document.querySelectorAll('.step')],tags=[...document.querySelectorAll('.tag')].map(el=>({el,k:el.dataset.p,dn:el.classList.contains('dn'),w:0,h:0,on:false}));
 /* the film: letter, frames to the next stop. HALF adds the in-between set (A00h, A01h ...).
@@ -13,15 +14,15 @@ const CROP=[.20,.20,.56,.44],AHEAD=12*M,KEEP=20*M;   // pad crop inside the full
 const TAGS={open:{wheel:[.747,.183],caliper:[.26,.25],rotor:[.418,.675],hub:[.191,.63]},mm11:{pads:[.655,.365]},rotor:{rotor:[.645,.854]},caliper_:{caliper:[.37,.19]}};
 
 /* files stay packed in memory; bitmaps are made near the scroll position and freed behind it */
-const files={},bmp={},busy=new Set();
+const files={},bmp={},busy=new Set(),lost=new Set(); // lost: pictures that failed to load, so we stop asking for them (asking forever froze the page)
 const file=n=>files[n]||=fetch(`/concepts/rotor-house/img/${n}.webp`).then(r=>{if(!r.ok)throw 0;return r.blob()}).catch(()=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>i.decode().then(()=>ok(i),()=>ok(i));i.onerror=no;i.src=`/concepts/rotor-house/img/${n}.webp`})).then(b=>(b.ready=true,files[n].ready=true,b));
-async function unpack(n){if(bmp[n]||busy.has(n))return;busy.add(n);try{const b=await file(n);bmp[n]=await createImageBitmap(b);wake()}catch(e){}busy.delete(n)}
+async function unpack(n){if(bmp[n]||busy.has(n)||lost.has(n))return;busy.add(n);try{const b=await file(n);bmp[n]=await createImageBitmap(b);wake()}catch(e){lost.add(n)}busy.delete(n)}
 const isMove=n=>/^[A-E]\d/.test(n);
 let pumping=false;
 async function pump(){if(pumping)return;pumping=true;
  for(;;){const c=Math.round(goal),dir=goal>=pos?1:-1,want=[];
   for(let d=0;d<=AHEAD;d++){want.push(film[c+d*dir]);if(d&&d<=AHEAD/2)want.push(film[c-d*dir])}
-  const next=want.filter(n=>n&&!bmp[n]&&!busy.has(n)&&(!isMove(n)||files[n]?.ready)).slice(0,3);
+  const next=want.filter(n=>n&&!bmp[n]&&!busy.has(n)&&!lost.has(n)&&(!isMove(n)||files[n]?.ready)).slice(0,3);
   if(!next.length)break;await Promise.all(next.map(unpack))}
  const c=Math.round(goal);film.forEach((n,i)=>{if(isMove(n)&&bmp[n]&&i%(6*M)&&Math.abs(i-c)>KEEP&&Math.abs(i-pos)>KEEP){bmp[n].close();delete bmp[n]}});
  pumping=false}

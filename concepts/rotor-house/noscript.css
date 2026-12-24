@@ -1,0 +1,2 @@
+/* scripts off: hide the parts that can't work without them (the pad slider, the noise finder, the booking form) */
+.gauge,[data-pose="pads"] .txt>p,#check,a[href="#check"],#form{display:none!important}

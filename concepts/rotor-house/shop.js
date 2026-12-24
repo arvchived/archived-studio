@@ -1,9 +1,7 @@
-/* Rotor House: prices, the noise finder, the pad slider and the demo booking form. Nothing is ever sent. */
+/* Rotor House: the noise finder, the pad slider and the demo booking form. Nothing is ever sent. */
 {
 const $=i=>document.getElementById(i);
-/* ---------- client data: prices, symptoms ---------- */
-const PRICES=[['Brake check','Wheels off, pads and rotors measured, photos texted.','$39'],['Front or rear pads','New pads, hardware cleaned and greased.','from $169'],['Pads and rotors','One axle, new pads and new discs.','from $319'],['Brake fluid flush','Old fluid out, air bled from every line.','$109'],['Caliper replacement','One caliper, bled and tested.','from $279'],['Oil and filter','Full synthetic, tires topped off.','$69']];
-$('menu').innerHTML=PRICES.map(([n,d,p])=>`<li><h3>${n}</h3><b>${p}</b><p>${d}</p></li>`).join('');
+/* ---------- client data: symptoms (the prices are written in index.html) ---------- */
 const SYM={
  squeal:{t:'Pads are likely getting thin',p:'Many pads have a small metal tab that squeals on purpose when they get low. You usually still have some time.',d:1,part:'pads',b:'squealing'},
  grind:{t:'Pads are likely worn to the metal',p:'The backing plate may be cutting into the rotor. Waiting usually turns a pad job into pads and rotors.',d:2,part:'pads',b:'grinding'},
@@ -25,13 +23,15 @@ const dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'
 for(let i=1;D.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()&&!SHUT.includes(`${d.getMonth()+1}/${d.getDate()}`))D.push(d)}
 $('days').innerHTML=D.map((d,i)=>`<input type="radio" name="day" id="d-${i}" value="${dn[d.getDay()]}, ${mn[d.getMonth()]} ${d.getDate()}"${i?'':' checked'}><label for="d-${i}">${dn[d.getDay()].slice(0,3)}<small>${mn[d.getMonth()]} ${d.getDate()}</small></label>`).join('');
 const bad=(id,m)=>{$(id+'E').textContent=m;$(id).setAttribute('aria-invalid',!!m);return m};
+let sentAt=0;
 $('form').addEventListener('submit',e=>{e.preventDefault();
  const a=bad('nm',$('nm').value.trim()?'':'Add your name so we know who to ask for.'),b=bad('tel',$('tel').value.replace(/\D/g,'').length>=10?'':'Add a 10-digit number so we can confirm.');
  if(a||b){$(a?'nm':'tel').focus();return}
  const q=n=>document.querySelector(`[name=${n}]:checked`).value,o=$('why').selectedOptions[0].textContent;
  $('doneP').textContent=`${$('nm').value.trim()}, ${o.toLowerCase()}, ${q('day')}, drop-off ${q('tm')}. We'd call ${$('tel').value.trim()} to confirm.`;
- $('form').hidden=true;$('form').style.display='none';$('done').hidden=false;$('done').focus()});
-$('again').addEventListener('click',()=>{$('form').hidden=false;$('form').style.display='';$('done').hidden=true;$('nm').focus()});
+ sentAt=performance.now();$('form').hidden=true;$('form').style.display='none';$('done').hidden=false;$('done').focus()});
+$('again').addEventListener('click',()=>{if(performance.now()-sentAt<700)return; /* the second half of a double tap on the send button */
+ $('form').hidden=false;$('form').style.display='';$('done').hidden=true;$('nm').focus()});
 ['nm','tel'].forEach(i=>$(i).addEventListener('input',()=>bad(i,'')));
 
 /* wake() is replaced once the scroll film is ready */
