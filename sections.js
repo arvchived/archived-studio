@@ -12,11 +12,18 @@
   const byId = (id) => sections.find((s) => s.id === id);
   const baseTitle = document.title;
 
+  // each kind of work: its heading, its full size, the smaller copies it has (file ending: width) and how wide it shows on the page
   const KINDS = {
-    thumbnail: { name: 'game thumbnails', note: '16:9, built to win the click on the Roblox discover page and YouTube.', w: 1920, h: 1080, sm: 960, sizes: '(min-width: 1100px) 620px, (min-width: 720px) 50vw, 100vw' },
-    icon: { name: 'game icons', note: '512 × 512, readable at the size of a thumbnail on a phone.', w: 512, h: 512 },
-    poster: { name: 'posters', note: '4:5, for socials and announcements.', w: 1080, h: 1350, sm: 768, sizes: '280px' },
+    thumbnail: { name: 'game thumbnails', note: '16:9, built to win the click on the Roblox discover page and YouTube.', w: 1920, h: 1080, copies: { sm: 960, md: 1280 }, sizes: '(min-width: 1100px) 620px, (min-width: 720px) 50vw, 100vw' },
+    icon: { name: 'game icons', note: '512 × 512, readable at the size of a thumbnail on a phone.', w: 512, h: 512, copies: { xs: 320 }, sizes: '170px' },
+    poster: { name: 'posters', note: '4:5, for socials and announcements.', w: 1080, h: 1350, copies: { sm: 768 }, sizes: '280px' },
   };
+  const SITE = { w: 1200, h: 675, copies: {}, sizes: '(min-width: 900px) 580px, 100vw' };
+  // tells the browser which copies exist, so a phone never downloads a desktop picture
+  const copies = (file, k, extra = {}) => ({
+    src: `work/${file}.webp`, width: k.w, height: k.h, sizes: k.sizes, ...extra,
+    srcset: [...Object.entries({ ...k.copies, ...extra.srcset }).map(([end, w]) => `work/${file}-${end}.webp ${w}w`), `work/${file}.webp ${k.w}w`].join(', '),
+  });
 
   function el(tag, props = {}, ...kids) {
     const n = document.createElement(tag);
@@ -53,15 +60,10 @@
   /* ---------- One piece of work ---------- */
   function pieceCard(w) {
     const k = KINDS[w.kind];
-    const src = `work/${w.file}.webp`;
     const title = w.note ? `${w.title}, ${w.note}` : w.title;
     return el('li', {},
-      el('button', { class: 'piece', type: 'button', 'data-full': src, 'data-title': title },
-        el('span', { class: 'frame' }, picture({
-          sizes: k.sm ? k.sizes : null,
-          srcset: k.sm ? `work/${w.file}-sm.webp ${k.sm}w, ${src} ${k.w}w` : null,
-          src, alt: w.describe || w.title, width: k.w, height: k.h, loading: 'lazy',
-        }, 'picture not available')),
+      el('button', { class: 'piece', type: 'button', 'data-full': `work/${w.file}.webp`, 'data-title': title, 'data-w': k.w, 'data-h': k.h },
+        el('span', { class: 'frame' }, picture({ ...copies(w.file, k), alt: w.describe || w.title, loading: 'lazy' }, 'picture not available')),
         el('span', { class: 'piece-cap' }, el('b', {}, w.title), w.note ? el('span', {}, w.note) : null)));
   }
 
@@ -79,10 +81,17 @@
   }
 
   /* ---------- Picker cards and switch buttons ---------- */
+  function pickPicture(file) {
+    const kind = data.work.find((w) => w.file === file)?.kind;
+    const k = kind === 'website' ? SITE : KINDS[kind];
+    if (!k) return picture({ src: `work/${file}.webp`, alt: '' }, '');
+    const tall = k.h > k.w; // the spot is small on phones, so there is an extra small copy (-xs) just for it
+    return picture({ ...copies(file, k, { sizes: `(min-width: 760px) min(33vw, 411px), ${tall ? 96 : 190}px`, srcset: { xs: tall ? 320 : 480 } }), alt: '' }, '');
+  }
   const href = (id) => `?for=${encodeURIComponent(id)}`;
   $('pick-list').replaceChildren(...sections.map((s) => el('li', {},
     el('a', { class: 'pick-card', href: href(s.id), 'data-pick': s.id },
-      el('span', { class: `pick-img${/site-/.test(s.image || '') ? '' : ' frame'}` }, s.image ? picture({ src: s.image, alt: '' }, '') : null),
+      el('span', { class: `pick-img${/^site-/.test(s.image || '') ? '' : ' frame'}` }, s.image ? pickPicture(s.image) : null),
       el('span', { class: 'pick-txt' }, el('b', {}, s.card || s.button), s.about ? el('span', { class: 'pick-desc' }, s.about) : null, s.price ? el('span', { class: 'pick-from' }, s.price) : null)))));
   $('pick-all').hidden = false;
 

@@ -3,8 +3,9 @@
    Edit here and the picker, the buttons and the pages update themselves.
 
    ADD A PIECE OF WORK
-   1. Put the picture in the "work" folder as name.webp
-      (and a smaller copy as name-sm.webp if you have one).
+   1. Put the picture in the "work" folder as name.webp. Smaller copies are optional
+      and keep phones fast: name-sm.webp (960 wide, posters 768) and, for wide art,
+      name-md.webp (1280 wide). If a copy is missing, the full picture is used.
    2. Copy one block in "work" below, paste it, and change the words.
       in: which sections it shows in. One or more section ids.
       Order in the list = order on the page.
@@ -24,7 +25,7 @@ window.ARCHIVED = {
       card: 'a website',                   // big name on the first screen
       about: 'For your shop or business.',
       price: 'from $80 + $20 / month',
-      image: 'work/site-elev8.webp',
+      image: 'site-elev8',                 // picture file name, without the ending
       heading: 'websites for your business.',
       text: "Sites I've built, then the plans and prices.",
       prices: ['plans'],                   // which prices to show: plans, game, design, websites
@@ -35,7 +36,7 @@ window.ARCHIVED = {
       card: 'game art',
       about: 'Thumbnails and icons for Roblox.',
       price: 'from $15',
-      image: 'work/thumb-season5-toronto-sm.webp',
+      image: 'thumb-season5-toronto',
       heading: 'graphics for games people actually play.',
       text: "80M+ visits across the Roblox games I've designed for. Pick any piece to see it bigger. Prices are below.",
       prices: ['game'],
@@ -46,7 +47,7 @@ window.ARCHIVED = {
       card: 'posters and graphics',
       about: 'Banners, flyers and logos too.',
       price: 'from $10',
-      image: 'work/poster-next-journey-sm.webp',
+      image: 'poster-next-journey',
       heading: 'posters and graphics.',
       text: 'Posters, banners and announcements. I also make flyers, logos and clothing designs. Prices are below.',
       prices: ['design'],
