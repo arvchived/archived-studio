@@ -19,14 +19,23 @@ Portfolio for Archived Studio (formerly VANTA): game graphics for Roblox games (
 - The parts under the picker stay hidden until `sections.js` has filled them (`ready` on the html tag). That is what stops the jumping.
 - Website prices live in two places: the plans and the rate card. The fine print links to the plans.
 
+## Dec 24, 2026 second round
+- First screen on computers: the word, the question and all three cards with their prices fit without scrolling, from 1280 x 720 up. The block 'The first screen on computers' in `styles.css` shares out the height, and the word gets what's left. Change a size there and look at 1280 x 720 again.
+- A typo in `work.js` can't hide the prices anymore. The work and the switch bar stay away, one line says so, and the plans, the rate card and the reply card still show and work.
+- Words in [square brackets] in a section's `text` in `work.js` turn into the yellow link that jumps to the prices.
+- Reply card: name takes 80 letters, email 120, phone 30, message 3,000. A line says so when the message is full. If sending fails, the typed words stay, and there's a link that opens the same message as an email (a very long one is cut short there, and says so).
+- Text size: the site follows a visitor who has made their browser's text bigger, up to double. The last block in `styles.css` is for phones. The header, the rate card and the footer switch layout at sizes written in `em` for the same reason (53.75em is 860px, 61.25em is 980px at normal size). Keep new ones in `em` too, or prices get cut off for those visitors.
+- Rotor House on phones: the wheel stays whole at the top and the words slide up under its soft edge. In its `style.css`, `--cut` is where the wheel's part of the screen ends and `--hold` is how long a caption stands still. `wheel.js` times the film to the captions by itself, so words can change freely. A wheel picture that fails to load is skipped.
+- Both concept pages show their prices and phone number with scripts off. `noscript.css` in each folder hides what can't work then. If a price changes there, change the `<noscript>` line too (Three Strings) or the list in `index.html` (Rotor House).
+
 ## Design system
 - Colors: ink `#0C1322`, ink-2 `#16203A`, paper `#E8EBF1`, court yellow `#FFC53D`, volt blue `#3D5CFF`, slate `#8B94A7`.
 - Type: Grenze Gotisch (blackletter, lowercase) for headings/wordmark, the user's stand-in for Duc De Berry. Montserrat for ALL information text, labels, prices and stats (user wants Gotham family; Gotham has no free web license, Montserrat is the stand-in, 900 = Gotham Black). Anton/Plus Jakarta/Space Mono removed.
-- Hero: the word 'archived' first shows as one solid shape (the `.hero-solid` drawing in `index.html`), then `stage.js` fills that same shape with dots that react to touch (user wants it BIG). To change the word, change that one drawing. The hero is about 60% of the screen so the picker shows without scrolling.
+- Hero: the word 'archived' first shows as one solid shape (the `.hero-solid` drawing in `index.html`), then `stage.js` fills that same shape with dots that react to touch (user wants it BIG). To change the word, change that one drawing. On computers the small 'studio' sits beside the tail of the h.
 - Sections (Dec 2026): `work.js` is the ONE list of all work and sections. `sections.js` reads it and builds the picker under the hero ('what do you need?'), the switch bar that stays on screen, and the work, then hides everything unrelated (other work, other prices, the stats and the flight). It loads without the 3D libraries, so picking still works if jsDelivr is down.
 - Links: `/?for=websites`, `/?for=game-art`, `/?for=posters`, `/?for=everything`. An unknown section shows a note above the picker. `404.html` covers bad page addresses.
 - Sections are named after work that exists. Logos, flyers and clothing have prices but no samples yet, so they sit under 'posters and graphics' until there is work to show.
-- Header: minimalist floating pill (cheat-sheet style #2): links left (work, websites, rates), wordmark centered, contact + 'start a project' CTA right. Hides on scroll down; under 860px it collapses to logo + CTA + a menu button that drops the section links out of the pill.
+- Header: minimalist floating pill (cheat-sheet style #2): links left (work, websites, rates), wordmark centered, contact + 'start a project' CTA right. Hides on scroll down; under 860px (53.75em) it collapses to logo + CTA + a menu button that drops the section links out of the pill.
 - Stats: 80M+ / 20K+ stacked on the left (max 46%). The chrome torus knot spins on the right and follows the cursor; hidden under 720px. It only starts growing once the picker has scrolled clear of it. (A chrome blackletter 'a' was tried in Oct 2026 and the owner asked to go back to the knot.)
 - Flight: full-res images baked with a corner 'archived' signature + shader holographic tiled watermark with a sweeping gold/blue sheen. The knot and the walk are only built when someone scrolls toward them. Phones get the `-sm` pictures, computers `-md`.
 - Rate card: the 'menu' version (commit 0fb33e4): header line, 3 numbered steps on a dashed line, three menu columns (game graphics, design, websites) with the $25 package flagged best value. Other versions (ruled steps, influencer poster sheet) were rejected; don't bring them back.
@@ -51,7 +60,7 @@ Portfolio for Archived Studio (formerly VANTA): game graphics for Roblox games (
 ## Open items
 - Contact: business email archivedstudio.mke@gmail.com. Reply card posts to FormSubmit ajax (`CONTACT_EMAIL` in main.js) with `_autoresponse` (automatic confirmation email to the client) and shows an on-site 'message sent.' panel. Clients pick email or phone/text; autoresponse only goes out when they chose email. First real submission sends a one-time FormSubmit activation email that must be clicked. Notifications arrive from FormSubmit (submissions@formsubmit.co).
 - Discord: japanesefriends. Instagram: @noticedyaa.
-- This site's own card has no picture on purpose: people are already looking at it.
+- This site isn't one of the cards. One quiet line under them says it's mine and what it's made with (`.sites-note` in `index.html`).
 - Gmail (archivedstudio.mke@gmail.com): 'Archived Studio' signature is the default; filter from:(formsubmit.co) stars, labels 'Client requests' and never spams. Reply templates saved: 'Quote' (price + how it works), 'Payment' (total + [PAYMENT METHOD] placeholder, final files after payment), 'Files delivered' (final files + tag @noticedyaa). Insert via compose > More options > Templates.
 - Testimonials (#6 on the header cheat sheet) deferred: owner is asking 'rel' first.
 - FormSubmit form is activated (Oct 2026). Payment methods: Cash App, Venmo, Chime, PayPal (more coming); listed in the payment policy and the Gmail Payment template.
@@ -64,4 +73,4 @@ Everything is in `work.js`; the steps are at the top of that file.
 1. Export webp into `/work`: full (max 1920px wide) and `-sm` (960px for wide, 768px for posters, 800px for websites). Wide art can also have `-md` (1280px).
 2. Copy a block in `work`, change the words, and list its sections in `in`. A `walk` number puts it in the 3D flight.
 3. New section: copy a block in `sections`, give it a new `id`, and use that id in `in`.
-4. Typos show as warnings in the browser console (F12). If the whole list disappears, a comma or quote is missing.
+4. Typos show as warnings in the browser console (F12). If the page says "The work didn't load", a comma or quote is missing.
