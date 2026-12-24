@@ -34,7 +34,7 @@
   --display: clamp(3rem, 1.4rem + 6vw, 7rem);
 
   --gutter: clamp(16px, 4vw, 56px);
-  --max: 1280px;
+  --max: 80rem;                                                       /* widest the page gets: 1280px, more for someone with bigger text */
   --nav-h: 72px;
 }
 
@@ -69,7 +69,7 @@ p { margin: 0; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: fixed; left: 12px; top: -60px; z-index: 50; background: var(--court); color: var(--ink); padding: 10px 14px; border-radius: 8px; font-weight: 700; }
+.skip { position: fixed; left: 12px; top: -6rem; z-index: 50; background: var(--court); color: var(--ink); padding: 10px 14px; border-radius: 8px; font-weight: 700; }
 .skip:focus { top: 12px; }
 :focus-visible { outline: 3px solid var(--court); outline-offset: 3px; border-radius: 4px; }
 
@@ -112,12 +112,14 @@ main, .nav, .foot { position: relative; z-index: 1; }
   transition: background .2s, color .2s;
 }
 .nav-cta:hover { background: var(--court); color: var(--ink); }
-@media (max-width: 860px) {
+/* The header's switch points are in "em", which follows the visitor's own text size: 53.75em is 860px, 42.5em is 680px and 23.69em is 379px at the normal size.
+   Someone who has made their text bigger gets the roomier phone header sooner, instead of a page that runs off the side. */
+@media (max-width: 53.75em) {
   .nav-inner { grid-template-columns: auto 1fr; padding-left: 18px; }
   .nav-left, .nav-link { display: none; }
   .nav-logo { justify-self: start; }
 }
-@media (max-width: 680px) {
+@media (max-width: 42.5em) {
   .nav { padding-top: 10px; }
   .nav-inner { height: 52px; padding-left: 16px; }
   .wordmark { font-size: 1.4rem; }
@@ -128,7 +130,7 @@ main, .nav, .foot { position: relative; z-index: 1; }
 .nav-toggle { display: none; }
 .nav-toggle[hidden], .nav-menu[hidden] { display: none !important; }
 .nav-menu { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
   .nav-cta { min-height: 44px; }
   .nav-logo { line-height: 44px; }
   .nav-toggle {
@@ -149,8 +151,8 @@ main, .nav, .foot { position: relative; z-index: 1; }
   .nav-menu a { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border-radius: 18px; text-decoration: none; font: 600 1rem var(--f); text-transform: lowercase; }
   .nav-menu a:hover { background: rgba(232,235,241,.08); }
 }
-@media (max-width: 680px) { .nav-inner { height: 54px; padding-right: 5px; } .nav-right { gap: 2px; } }
-@media (max-width: 379px) { .nav-inner { gap: 6px; padding-left: 12px; } .nav-cta { padding: 0 11px; font-size: .76rem; } .nav-logo { font-size: 1.2rem; } }
+@media (max-width: 42.5em) { .nav-inner { height: 54px; padding-right: 5px; } .nav-right { gap: 2px; } }
+@media (max-width: 23.69em) { .nav-inner { gap: 6px; padding-left: 12px; } .nav-cta { padding: 0 11px; font-size: .76rem; } .nav-logo { font-size: 1.2rem; } }
 
 /* ---------- Buttons ---------- */
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -468,10 +470,10 @@ html:not(.js) .flight, .no-webgl .flight, .reduced .flight { display: none; }
 .menu-bar { display: flex; justify-content: space-between; gap: 12px; padding: 14px 28px; background: var(--ink-3); color: var(--paper); font: 700 var(--label) var(--f); text-transform: lowercase; letter-spacing: .12em; }
 @media (max-width: 479px) { .menu-bar { letter-spacing: .02em; } .menu-bar span:first-child { white-space: nowrap; } } /* one tidy line on phones: the price link lands here */
 .menu-cols { display: grid; }
-@media (min-width: 980px) { .menu-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 61.25em) { .menu-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } } /* 980px. With bigger text the columns stack instead of cutting the prices off */
 .menu-col { padding: clamp(24px, 3vw, 36px) clamp(22px, 2.6vw, 34px); display: grid; align-content: start; gap: 18px; }
 .menu-col + .menu-col { border-top: 1px solid var(--line-light); }
-@media (min-width: 980px) { .menu-col + .menu-col { border-top: 0; border-left: 1px solid var(--line-light); } }
+@media (min-width: 61.25em) { .menu-col + .menu-col { border-top: 0; border-left: 1px solid var(--line-light); } }
 .menu-col h3 { font-size: clamp(2rem, 1.6rem + 1.2vw, 2.6rem); padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
 
 .deal { position: relative; display: grid; gap: 4px; padding: 22px 20px 20px; border-radius: 14px; background: var(--court); }
@@ -612,7 +614,7 @@ html:not(.js) .flight, .no-webgl .flight, .reduced .flight { display: none; }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--court); }
 .foot-top { display: grid; gap: 36px; padding-bottom: 40px; border-bottom: 1px solid var(--line-dark); }
-@media (min-width: 860px) { .foot-top { grid-template-columns: 2fr 1fr 1fr; } }
+@media (min-width: 53.75em) { .foot-top { grid-template-columns: 2fr 1fr 1fr; } }
 .foot-mark { font-size: clamp(2.6rem, 1.6rem + 3vw, 4rem); margin-bottom: 10px; }
 .foot-h { font: 700 var(--label) var(--f); letter-spacing: .12em; text-transform: lowercase; color: var(--slate); margin-bottom: 14px; }
 .foot-col ul { display: grid; gap: 8px; font-weight: 600; }
@@ -716,4 +718,36 @@ dialog#lightbox::backdrop { background: rgba(8, 12, 22, .92); backdrop-filter: b
   .foot-bottom { align-items: center; }
   .lb-close { min-height: 44px; }
   .field input, .field select { min-height: 44px; }
+}
+
+/* ---------- Phones with the text turned up ----------
+   Switches on only when the screen is narrow for the visitor's own text size. At the normal size that would be a screen under 318px,
+   smaller than any phone, so the usual look never changes. The logo stops growing, the yellow button takes two lines, and the page keeps its width. */
+@media (max-width: 19.9em) {
+  :root { --nav-h: 92px; --display: min(3rem, 19vw); }                  /* the longest word in a headline still fits */
+  .stat-num { font-size: min(4rem, 32vw); }
+  .contact h2 { font-size: min(3.2rem, 19vw); }
+  .pick-card { grid-template-columns: 1fr; }                           /* picture on top, so the words get the full width */
+  .pick-img { min-height: 120px; }
+  .btn { overflow-wrap: anywhere; }
+  .site-body .btn { font-size: min(.95rem, 5.5vw); padding-inline: 16px; } /* room for "elev8barbershop.com" in one piece */
+  .plan-price, .deal-price { flex-wrap: wrap; }
+  .group-title { font-size: min(2.2rem, 14.8vw); }
+  .grid-icon { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
+  .site-bar span { min-width: 0; overflow-wrap: anywhere; }
+  .item { grid-template-columns: 1fr; row-gap: 6px; }                  /* rate card: the price goes under the name, or it would be cut off */
+  .item .lead { display: none; }
+  .reply-to { font-size: min(.78rem, 4.6vw); }                         /* keeps the name clear of the stamp */
+  .reply-to b { font-size: min(1.7rem, 11vw); }
+  .pol-intro a { display: inline; }
+  .nav-inner { height: auto; min-height: 54px; padding-block: 4px; }
+  .nav-logo { font-size: min(1.2rem, 6vw); }
+  .nav-cta { white-space: normal; text-align: center; line-height: 1.15; padding-block: 4px; border-radius: 22px; }
+  .nav:not(.hide) ~ main .tabs { top: 98px; }
+  .hero-top { flex-wrap: wrap; }
+  .hero-studio { font-size: min(.8rem, 3.4vw); }                       /* part of the logo, so it stays in step with the big word */
+  .flight-title { font-size: min(2.4rem, 12vw); }                      /* one line each, so they stay off the pictures flying past */
+  .flight-caption { font-size: min(1.1rem, 5vw); }
+  .foot-mark { font-size: min(2.6rem, 14.5vw); }
+  .foot-email { overflow-wrap: anywhere; }                             /* the email address may break onto a second line */
 }

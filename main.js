@@ -28,7 +28,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 nav.addEventListener('focusin', () => nav.classList.remove('hide'));
 
-/* ---------- Phone menu (under 860px, where the header links are hidden) ---------- */
+/* ---------- Phone menu (under 860px, which is 53.75em, where the header links are hidden) ---------- */
 function setMenu(open) {
   menu.hidden = !open;
   menuBtn.setAttribute('aria-expanded', String(open));
@@ -39,7 +39,7 @@ menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false
 document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !nav.contains(e.target)) setMenu(false); });
 nav.addEventListener('focusout', (e) => { if (e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
-window.matchMedia('(min-width: 861px)').addEventListener('change', () => setMenu(false));
+window.matchMedia('(min-width: 53.76em)').addEventListener('change', () => setMenu(false));
 
 /* ---------- Plan buttons pick the matching option on the reply card ---------- */
 document.querySelectorAll('[data-topic]').forEach((a) => {
