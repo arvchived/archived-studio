@@ -289,6 +289,9 @@ html[data-picked] :is(.proof, .flight) { display: none; }
 @media (min-width: 960px) {
   .proof-inner { max-width: 46%; margin: 0; }
 }
+/* the empty room is for the chrome knot. No knot on phones or without 3D, so no empty room either */
+@media (max-width: 719px) { .proof { min-height: 0; padding-block: 24px 88px; } }
+.no-webgl .proof { min-height: 0; padding-block: clamp(24px, 8vw, 96px) clamp(88px, 12vw, 160px); }
 
 /* ---------- Flight ---------- */
 .flight { height: 420vh; position: relative; }
