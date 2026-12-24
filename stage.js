@@ -15,7 +15,7 @@ const REST_AFTER = 4500;                       // milliseconds of movement after
 
 /* Pieces in the walk: anything in work.js with a "walk" number */
 const PIECES = (window.ARCHIVED?.work || [])
-  .filter((w) => w.walk && w.kind !== 'website')
+  .filter((w) => w?.walk && w.kind !== 'website')
   .sort((a, b) => a.walk - b.walk);
 
 export async function start({ reduced, watermark, spareMoment }) {
@@ -379,8 +379,8 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
   await breath();
 
   // pause while the solid work sections fully cover the canvas
-  const viewEl = document.getElementById('view');
-  const covered = () => viewEl.getBoundingClientRect().top <= 0;
+  const solids = ['view', 'websites'].map((id) => document.getElementById(id)); // the first of these that is on the page
+  const covered = () => solids.some((n) => n.getClientRects().length && n.getBoundingClientRect().top <= 0);
 
   /* ---------- Input ---------- */
   window.addEventListener('scroll', () => wake(), { passive: true });
@@ -425,7 +425,7 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
     uTime.value += dt * pace;
     spin += dt * pace;
 
-    const f = picked() ? 0 : S.flight;           // the knot and the walk belong to the full page
+    const f = picked() || !PIECES.length ? 0 : S.flight; // the knot and the walk belong to the full page
     const enter = Math.min(1, f * 9);            // first ~11% of flight: shape leaves, cards arrive
 
     // particles

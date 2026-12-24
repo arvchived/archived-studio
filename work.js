@@ -15,6 +15,7 @@
    the "in" list of some work. Its link is then  /?for=the-id
 
    Watch the commas: every block ends with  },
+   If one is missing, the page says "The work didn't load" and still shows the prices and the reply card.
    ===================================================================== */
 window.ARCHIVED = {
 

@@ -256,6 +256,8 @@ main, .nav, .foot { position: relative; z-index: 1; }
 html[data-picked] :is(.proof, .flight) { display: none; }
 /* until sections.js has filled them in, the parts under the picker wait out of sight */
 .js:not(.ready) #pick ~ *, .js:not(.ready) .foot { display: none; }
+/* the work can't be shown (a typo in work.js, a blocked file, scripts off): the parts that only hold work step aside, the prices and the reply card stay */
+.no-work :is(.pick-head p, .tabs), :is(.no-work, html:not(.js)) :is(.view, .archive), :is(.no-work, .no-walk) .flight { display: none; }
 .archive[hidden] + .sites { padding-top: 0; }
 .sites[hidden] + .services { padding-top: clamp(64px, 9vw, 120px); }
 .sites .group-title { margin: 0 0 24px; }

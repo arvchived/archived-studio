@@ -1,16 +1,48 @@
 /* Builds the picker, the switch buttons and the work from work.js, and shows only what was picked.
    Kept separate from main.js so picking still works if the 3D libraries can't load. */
 (() => {
-  const data = window.ARCHIVED;
   const $ = (id) => document.getElementById(id);
   const root = document.documentElement;
   root.classList.add('js');
-  if (!data) { $('pick-fallback').hidden = false; return; } // work.js is missing or has a typo: say so instead of showing nothing
 
+  /* ---------- When the work can't be shown ----------
+     work.js is edited by hand, and one missing comma stops the whole file. When that happens, one line says so where
+     the work would be, and the rest stays up: every plan, every rate, the fine print and the reply card. */
+  const sorry = $('pick-fallback');
+  function withoutWork(why) {
+    console.warn('The work is not showing. Look in work.js for a missing comma, quote or bracket.', why || '');
+    root.classList.add('ready', 'no-work'); // styles.css hides the parts that only hold work
+    root.removeAttribute('data-picked');
+    $('pick-list').replaceChildren(sorry);
+    sorry.hidden = false;
+    $('pick-all').hidden = true;
+    const openUp = () => {
+      document.querySelectorAll('[data-prices], #websites, #services').forEach((n) => { n.hidden = false; });
+      // the "websites" links go to the plans, the "work" links go to the line that explains
+      document.querySelectorAll('a[data-pick]').forEach((a) => { a.href = a.dataset.pick === 'websites' ? '#websites' : '#pick'; a.removeAttribute('data-pick'); });
+    };
+    openUp();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openUp, { once: true }); // the lower half of the page isn't read yet
+    dispatchEvent(new Event('section:change'));
+  }
+  const orSaySo = (job) => (...given) => { try { return job(...given); } catch (err) { withoutWork(err); } };
+
+  const found = window.ARCHIVED || {};
+  const list = (x) => (Array.isArray(x) ? x.filter(Boolean) : []); // a double comma leaves a gap in the list: step over it
+  const data = {
+    sections: list(found.sections),
+    work: list(found.work).map((w) => ({ ...w, in: [].concat(w.in || []) })), // in: 'websites' works as well as in: ['websites']
+    everything: found.everything || { button: 'all', heading: 'all the work.' },
+  };
+  if (data.sections.length && data.work.length) orSaySo(build)();
+  else withoutWork();
+
+  function build() {
   const ALL = 'everything';
   const sections = data.sections;
   const byId = (id) => sections.find((s) => s.id === id);
   const baseTitle = document.title;
+  root.classList.toggle('no-walk', !data.work.some((w) => w.walk && w.kind !== 'website')); // nothing to hang in the 3D walk, so no walk
 
   // each kind of work: its heading, its full size, the smaller copies it has (file ending: width) and how wide it shows on the page
   const KINDS = {
@@ -54,7 +86,7 @@
   // typos in work.js don't break the page; they are listed in the browser console (F12)
   data.work.forEach((w) => {
     if (w.kind !== 'website' && !KINDS[w.kind]) console.warn(`work.js: "${w.title}" has an unknown kind: ${w.kind}`);
-    (w.in || []).filter((id) => !byId(id)).forEach((id) => console.warn(`work.js: "${w.title}" is in "${id}", which is not a section`));
+    w.in.filter((id) => !byId(id)).forEach((id) => console.warn(`work.js: "${w.title}" is in "${id}", which is not a section`));
   });
 
   /* ---------- One piece of work ---------- */
@@ -77,7 +109,7 @@
       el('div', { class: 'site-body' },
         el('h3', {}, w.title),
         w.about ? el('p', { class: 'site-about' }, w.about) : null,
-        el('div', { class: 'site-story' }, ...(w.story || []).map((line) => el('p', {}, line))),
+        el('div', { class: 'site-story' }, ...[].concat(w.story || []).map((line) => el('p', {}, line))),
         w.link ? el('a', { class: 'btn btn-line site-go', href: w.link, target: outside && '_blank', rel: outside && 'noopener' }, w.linkText || 'Visit the site', el('span', { class: 'sr-only' }, outside ? `: ${w.title} (opens in a new tab)` : `: ${w.title}`)) : null,
         w.madeWith ? el('p', { class: 'site-tech' }, `Made with ${w.madeWith}`) : null));
   }
@@ -123,7 +155,7 @@
   /* ---------- Show one section (or everything) ---------- */
   function render(id) {
     const s = byId(id);
-    const work = s ? data.work.filter((w) => (w.in || []).includes(id)) : data.work;
+    const work = s ? data.work.filter((w) => w.in.includes(id)) : data.work;
     const view = s || data.everything;
     root.toggleAttribute('data-picked', !!s);
 
@@ -190,12 +222,12 @@
     if (!handled) (target ? target.scrollIntoView() : scrollTo(0, 0));
   }
 
-  function show(id, instant) {
+  const show = orSaySo((id, instant) => {
     render(id);
     dispatchEvent(new Event('section:change'));
     if (id) { goTo($('view'), instant); $('view').focus({ preventScroll: true }); }
     else { goTo(null, instant); $('pick').focus({ preventScroll: true }); }
-  }
+  });
 
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -236,6 +268,7 @@
   }
   } // end of theRest
 
-  if (document.readyState === 'loading') document.addEventListener('readystatechange', theRest, { once: true });
+  if (document.readyState === 'loading') document.addEventListener('readystatechange', orSaySo(theRest), { once: true });
   else theRest();
+  } // end of build
 })();

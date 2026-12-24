@@ -11,6 +11,7 @@ const SITE_URL = 'https://archived-studio.vercel.app';
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; // the visitor asked for less motion
 const root = document.documentElement;
 if (reduced) root.classList.add('reduced');
+if (!root.classList.contains('js')) { root.classList.add('no-work'); document.getElementById('pick-fallback').hidden = false; } // sections.js never arrived: say the work didn't load
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* ---------- Nav state ---------- */
