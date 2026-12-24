@@ -142,4 +142,4 @@ header{position:sticky;top:calc(-1*var(--strip))}
 @media(max-width:760px){:root{--strip:52px}.concept{font-size:12.5px}.concept .in{gap:12px}.concept p{text-align:right}}
 header{margin-bottom:-72px}  /* the shop header floats over the film, as before */
 .logo{min-height:44px}footer .row a{padding-block:10px}
-@media(max-width:760px){header{margin-bottom:-60px}#top{min-height:calc(100svh - var(--strip))}}
+@media(max-width:760px){header{margin-bottom:-60px}}
