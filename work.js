@@ -13,6 +13,7 @@
    ADD A SECTION
    Copy one block in "sections", give it a new id, and use that id in
    the "in" list of some work. Its link is then  /?for=the-id
+   In "text", words in [square brackets] become the link that jumps to the prices.
 
    Watch the commas: every block ends with  },
    If one is missing, the page says "The work didn't load" and still shows the prices and the reply card.
@@ -28,7 +29,7 @@ window.ARCHIVED = {
       price: 'from $80 + $20 / month',
       image: 'site-elev8',                 // picture file name, without the ending
       heading: 'websites for your business.',
-      text: "Sites I've built, two made-up shops you can play with, then the plans and prices.",
+      text: "Sites I've built, two made-up shops you can play with, then the [plans and prices].",
       prices: ['plans'],                   // which prices to show: plans, game, design, websites
     },
     {
@@ -39,7 +40,7 @@ window.ARCHIVED = {
       price: 'from $15',
       image: 'thumb-season5-toronto',
       heading: 'graphics for games people actually play.',
-      text: "80M+ visits across the Roblox games I've designed for. Pick any piece to see it bigger. Prices are below.",
+      text: "80M+ visits across the Roblox games I've designed for. Pick any piece to see it bigger. [Prices are below].",
       prices: ['game'],
     },
     {
@@ -50,7 +51,7 @@ window.ARCHIVED = {
       price: 'from $10',
       image: 'poster-next-journey',
       heading: 'posters and graphics.',
-      text: 'Posters, banners and announcements. I also make flyers, logos and clothing designs. Prices are below.',
+      text: 'Posters, banners and announcements. I also make flyers, logos and clothing designs. [Prices are below].',
       prices: ['design'],
       showFirst: 'poster',                 // the kind of work that leads this section
       groupNames: { thumbnail: 'banners and announcements' }, // friendlier name for wide art in this section

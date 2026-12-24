@@ -68,6 +68,12 @@
     return n;
   }
 
+  // the words in [square brackets] become a link that jumps to the prices
+  function withPriceLink(text = '', to) {
+    const [, before, words, after] = /^([^[]*)\[([^\]]+)\]([^]*)$/.exec(text) || [];
+    return words ? [before, el('a', { class: 'text-link', href: to }, words), after] : [text];
+  }
+
   // a picture that can't load becomes a quiet labelled panel instead of a broken-image icon
   function picture(props, label) {
     const img = el('img', { draggable: 'false', ...props });
@@ -160,7 +166,7 @@
     root.toggleAttribute('data-picked', !!s);
 
     $('view-title').textContent = view.heading;
-    $('view-text').textContent = view.text || '';
+    $('view-text').replaceChildren(...withPriceLink(view.text, s?.prices?.includes('plans') ? '#plans' : '#menu')); // the plans, or straight to the price list
     document.title = s ? `${s.button[0].toUpperCase()}${s.button.slice(1)} | Archived Studio` : baseTitle;
 
     // art, grouped by shape; groups with nothing in them don't appear
