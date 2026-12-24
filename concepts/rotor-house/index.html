@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rotor House brake shop | Concept by Archived Studio</title>
+<meta name="description" content="A concept website for a made-up brake shop. The wheel comes apart as you scroll.">
+<!-- Made-up business, so search engines are asked not to list it -->
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F6B91A">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="preload" href="/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/montserrat-400-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/concepts/rotor-house/style.css">
+</head>
+<body>
+<a class="skip" href="#story">Skip to content</a>
+
+<header>
+  <div class="concept"><div class="in"><a href="/?for=websites"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7.5 3.5 3 8l4.5 4.5"/></svg>Back to the studio</a><p>Concept by Archived Studio. <span>The business is made up.</span></p></div></div>
+  <div class="in">
+  <a class="logo" href="#top" aria-label="Rotor House, back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#17150F"/><circle cx="16" cy="16" r="5.5" fill="#F6B91A"/><path d="M4.6 6.4A15 15 0 0 1 16 1v7.5a7.5 7.5 0 0 0-5.7 2.6z" fill="#C2161B"/><g fill="#F6B91A"><circle cx="25" cy="13" r="1.5"/><circle cx="24" cy="20.5" r="1.5"/><circle cx="18" cy="26" r="1.5"/><circle cx="10.5" cy="24.500" r="1.500"/><circle cx="6.500" cy="18" r="1.500"/></g></svg>Rotor House</a>
+  <nav aria-label="Main"><a href="#story">How brakes wear</a><a href="#check">What's that noise?</a><a href="#prices">Prices</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="#book">Book a brake check</a>
+</div></header>
+
+<main>
+<div class="show" id="show">
+  <div class="rail"><div class="stage" id="stage" role="img" aria-label="A realistic car wheel that comes apart to show the red brake caliper, the brake pads and the drilled rotor">
+    <img id="still" src="/concepts/rotor-house/img/hero.webp" alt="" width="1200" height="1200" fetchpriority="high">
+    <canvas id="mv" aria-hidden="true"></canvas><canvas id="gl" aria-hidden="true"></canvas>
+    <span class="tag" data-p="wheel" aria-hidden="true">Wheel</span><span class="tag" data-p="caliper" aria-hidden="true">Caliper</span><span class="tag" data-p="pads" aria-hidden="true">Brake pads</span><span class="tag dn" data-p="rotor" aria-hidden="true">Rotor</span><span class="tag dn" data-p="hub" aria-hidden="true">Hub</span>
+  </div></div>
+
+  <section class="step" id="top" data-pose="hero"><div class="in"><div class="txt">
+    <h1>Brakes making noise? See why.</h1>
+    <p>Rotor House is a brake and repair shop. We pull the wheel, show you the worn part, and price the fix before we start it.</p>
+    <div class="row"><a class="btn" href="#book">Book a brake check</a><a class="tel" href="tel:+14145550142">(414) 555-0142</a></div>
+  </div></div></section>
+
+  <section class="step" id="story" data-pose="open"><div class="in"><div class="txt">
+    <h2>This is what's behind your wheel.</h2>
+    <p>Press the pedal and the caliper squeezes two pads against a spinning steel disc. That grip is what stops the car. Every stop wears the pads down a little more.</p>
+  </div></div></section>
+
+    <section class="step" data-pose="pads"><div class="in"><div class="txt">
+    <h2>Pads go first.</h2>
+    <p>Drag the slider to wear them down.</p>
+    <div class="gauge"><label for="mm">Pad left</label><output id="mmOut" for="mm">11 mm</output>
+      <input id="mm" type="range" min="1" max="11" step="1" value="11"><p id="mmMsg" aria-live="polite">Fresh pads. Nothing to do but drive.</p></div>
+  </div></div></section>
+
+  <section class="step" data-pose="rotor"><div class="in"><div class="txt">
+    <h2>Then the rotor pays for it.</h2>
+    <p>Once a pad is gone, bare metal cuts grooves into the disc. We measure the rotor in several spots. If it's still thick and flat enough, you keep it.</p>
+  </div></div></section>
+
+  <section class="step" data-pose="shut"><div class="in"><div class="txt">
+    <h2>Back on, torqued to spec.</h2>
+    <p>We tighten the wheel with a torque wrench, then road test the car. You get photos of the old parts and what replaced them.</p>
+    <a class="btn" href="#check">Find your problem</a>
+  </div></div></section>
+
+    <section class="step" id="check" data-pose="check"><div class="in"><div class="txt">
+    <h2>What's it doing?</h2>
+    <fieldset class="pick"><legend>Pick the closest one.</legend>
+      <input type="radio" name="sym" id="s-squeal" value="squeal"><label for="s-squeal">Squeals when I brake</label>
+      <input type="radio" name="sym" id="s-grind" value="grind" checked><label for="s-grind">Grinds or scrapes</label>
+      <input type="radio" name="sym" id="s-shake" value="shake"><label for="s-shake">Shakes when I slow down</label>
+      <input type="radio" name="sym" id="s-pull" value="pull"><label for="s-pull">Pulls to one side</label>
+      <input type="radio" name="sym" id="s-soft" value="soft"><label for="s-soft">Pedal feels soft</label>
+      <input type="radio" name="sym" id="s-light" value="light"><label for="s-light">Brake light is on</label>
+    </fieldset>
+    <div class="ans" aria-live="polite"><h3 id="aT">Pads are likely worn to the metal</h3>
+      <p id="aP">The backing plate may be cutting into the rotor. Waiting usually turns a pad job into pads and rotors.</p>
+      <div class="drive" id="aD"><span>Book when you can</span><span>Book this week</span><span class="on bad">Don't drive it</span></div>
+      <a class="btn" id="aB" href="#book">Book for grinding</a>
+      <p class="small">A likely cause, not a diagnosis. We confirm it with the wheel off.</p></div>
+  </div></div></section>
+</div>
+
+<section id="prices"><div class="in">
+  <div class="lead"><h2>Prices before wrenches.</h2><p>These are starting prices for most cars, parts and labor included. You get the exact number after the check, and nothing gets fixed until you say yes.</p><p class="small">Sample prices for this demo.</p><img class="kit" src="/concepts/rotor-house/img/kit.webp" width="1200" height="960" loading="lazy" alt="Drilled brake rotor, red caliper and a pair of brake pads"></div>
+  <ul class="menu" id="menu"></ul>
+</div></section>
+
+<section id="visit"><div class="in">
+  <h2>You see it before you pay for it.</h2>
+  <ol class="flow">
+    <li><img src="/concepts/rotor-house/img/keys.webp" width="1200" height="900" loading="lazy" alt="Car key and a Rotor House tag hanging on a steel hook"><h3>Drop it off</h3><p>Bring it in the morning, or leave the keys in the drop box the night before.</p></li>
+    <li><img src="/concepts/rotor-house/img/phone.webp" width="1200" height="900" loading="lazy" alt="Phone showing a photo of worn brake parts, the measurement and one price, next to a used brake pad"><h3>Get the photos</h3><p>We text you pictures of the worn parts, the measurements, and one clear price.</p></li>
+    <li><img src="/concepts/rotor-house/img/torque.webp" width="1200" height="900" loading="lazy" alt="Torque wrench tightening a lug nut on the wheel"><h3>Say yes, or don't</h3><p>Approve it and most brake jobs are done the same day. If not, we put the wheel back on and you only pay for the check.</p></li>
+  </ol>
+</div></section>
+
+<section id="book"><div class="in">
+  <div class="hrs"><h2>Get it looked at.</h2><p>Pick a day and leave a number. We call to confirm, so there's nothing to pay now.</p>
+    <dl><dt>Mon to Fri</dt><dd>7:30 AM to 5:30 PM</dd><dt>Saturday</dt><dd>8 AM to 1 PM</dd><dt>Sunday</dt><dd>Closed, holidays too</dd><dt>Call</dt><dd><a href="tel:+14145550142">(414) 555-0142</a></dd></dl></div>
+  <form id="form" novalidate>
+    <div class="f"><label for="why">What's going on?</label><select id="why"><option value="check">Brake check</option><option value="squeal">Squealing</option><option value="grind">Grinding</option><option value="shake">Shaking</option><option value="pull">Pulling to one side</option><option value="soft">Soft pedal</option><option value="light">Brake light on</option><option value="other">Something else</option></select></div>
+    <fieldset><legend>Which day?</legend><div class="opts" id="days"></div></fieldset>
+    <fieldset><legend>When will you drop it off?</legend><div class="opts">
+      <input type="radio" name="tm" id="t-am" value="7:30 to 9 AM" checked><label for="t-am">Morning<small>7:30 to 9 AM</small></label>
+      <input type="radio" name="tm" id="t-mid" value="around noon"><label for="t-mid">Midday<small>11 AM to 1 PM</small></label>
+      <input type="radio" name="tm" id="t-eve" value="the night before"><label for="t-eve">Drop box<small>Night before</small></label></div></fieldset>
+    <div class="f"><label for="nm">Name</label><input id="nm" autocomplete="name" aria-describedby="nmE"><div class="err" id="nmE"></div></div>
+    <div class="f"><label for="tel">Phone</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="414 555 0100" aria-describedby="telE"><div class="err" id="telE"></div></div>
+    <button class="btn" type="submit">Request this drop-off</button>
+    <p class="small">Demo form. Nothing gets sent.</p>
+  </form>
+  <div class="done" id="done" hidden tabindex="-1"><h3>That's the request.</h3><p id="doneP"></p><p class="small">This is a demo, so nothing was sent. On a real site it would go straight to the shop.</p><button class="btn" id="again" type="button">Change it</button></div>
+</div></section>
+</main>
+
+<footer><div class="in"><p class="big">Stop better</p>
+  <div class="row"><span>Rotor House, a made-up shop</span><a href="tel:+14145550142">(414) 555-0142</a><a href="/">Site by Archived Studio</a></div></div></footer>
+<nav class="bar" aria-label="Call or book"><a class="call" href="tel:+14145550142">Call</a><a class="btn" href="#book">Book a brake check</a></nav>
+
+<script src="/concepts/rotor-house/shop.js"></script>
+<script src="/concepts/rotor-house/wheel.js"></script>
+</body>
+</html>
