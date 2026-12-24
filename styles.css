@@ -170,6 +170,9 @@ main, .nav, .foot { position: relative; z-index: 1; }
   display: grid; grid-template-rows: auto 1fr auto;
   padding: calc(var(--nav-h) + 20px) var(--gutter) 16px;
 }
+/* what the studio does, in plain words, right under the wordmark */
+.hero-line { padding-top: 14px; text-align: center; font: 600 clamp(1.1rem, 1rem + .6vw, 1.5rem)/1.35 var(--f); text-transform: none; text-wrap: balance; }
+.hero-line > span:not(.sr-only) { display: inline-block; }
 .hero-top { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line-dark); padding-top: 12px; }
 .hero-word { position: relative; display: grid; place-items: center; min-height: 0; }
 /* the still wordmark. 92% and 90% are the same numbers stage.js uses, so the dots land exactly on top of it */
@@ -202,7 +205,7 @@ main, .nav, .foot { position: relative; z-index: 1; }
 .pick-from { color: var(--court); font-weight: 700; font-size: .95rem; }
 .pick-all { margin-top: 24px; color: var(--text-dim); }
 @media (max-width: 759px) {
-  .hero { height: 36svh; min-height: 250px; }
+  .hero { height: 38svh; min-height: 290px; }
   .pick { padding-top: 8px; }
   .pick-head { margin-bottom: 16px; }
   .pick-card { grid-template-columns: 96px 1fr; }
