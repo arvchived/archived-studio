@@ -18,7 +18,7 @@
     icon: { name: 'game icons', note: '512 × 512, readable at the size of a thumbnail on a phone.', w: 512, h: 512, copies: { xs: 320 }, sizes: '170px' },
     poster: { name: 'posters', note: '4:5, for socials and announcements.', w: 1080, h: 1350, copies: { sm: 768 }, sizes: '280px' },
   };
-  const SITE = { w: 1200, h: 675, copies: {}, sizes: '(min-width: 900px) 580px, 100vw' };
+  const SITE = { w: 1600, h: 900, copies: { sm: 800 }, sizes: '(min-width: 900px) 572px, calc(100vw - 34px)' };
   // tells the browser which copies exist, so a phone never downloads a desktop picture
   const copies = (file, k, extra = {}) => ({
     src: `work/${file}.webp`, width: k.w, height: k.h, sizes: k.sizes, ...extra,
@@ -67,17 +67,19 @@
         el('span', { class: 'piece-cap' }, el('b', {}, w.title), w.note ? el('span', {}, w.note) : null)));
   }
 
+  // a website: one large picture and a short story (the problem, the idea, what changed). The words are in work.js
   function siteCard(w) {
     const outside = /^https?:/.test(w.link || '');
-    return el('li', { class: 'site' },
-      el('div', { class: 'site-frame', 'aria-hidden': 'true' },
-        el('div', { class: 'site-bar' }, el('i'), el('i'), el('i'), el('span', {}, w.address || '')),
-        picture({ class: 'site-shot', src: `work/${w.file}.webp`, alt: '', width: 800, height: 450, loading: 'lazy' }, 'picture not available')),
+    return el('li', { class: `site site-told${w.big ? ' site-big' : ''}` },
+      el('div', { class: 'site-frame' },
+        el('div', { class: 'site-bar', 'aria-hidden': 'true' }, el('i'), el('i'), el('i'), el('span', {}, w.address || '')),
+        picture({ ...copies(w.file, SITE, w.big ? { sizes: '(min-width: 900px) 690px, calc(100vw - 34px)' } : {}), class: 'site-shot', alt: w.describe || '', loading: 'lazy' }, 'picture not available')),
       el('div', { class: 'site-body' },
         el('h3', {}, w.title),
-        w.note ? el('p', {}, w.note) : null,
-        w.madeWith ? el('p', { class: 'site-tech' }, w.madeWith) : null,
-        w.link ? el('a', { class: 'text-link', href: w.link, target: outside && '_blank', rel: outside && 'noopener', 'aria-label': outside && `${w.linkText || 'Visit the site'}: ${w.title} (opens in a new tab)` }, w.linkText || 'Visit the site') : null));
+        w.about ? el('p', { class: 'site-about' }, w.about) : null,
+        el('div', { class: 'site-story' }, ...(w.story || []).map((line) => el('p', {}, line))),
+        w.link ? el('a', { class: 'btn btn-line site-go', href: w.link, target: outside && '_blank', rel: outside && 'noopener' }, w.linkText || 'Visit the site', el('span', { class: 'sr-only' }, outside ? `: ${w.title} (opens in a new tab)` : `: ${w.title}`)) : null,
+        w.madeWith ? el('p', { class: 'site-tech' }, `Made with ${w.madeWith}`) : null));
   }
 
   /* ---------- Picker cards and switch buttons ---------- */
@@ -152,7 +154,7 @@
     const siteList = $('site-list');
     siteList.querySelectorAll('.site:not(.site-open)').forEach((n) => n.remove());
     siteList.prepend(...sites.map(siteCard));
-    siteList.classList.toggle('even', sites.length % 2 === 0);
+    siteList.classList.toggle('even', sites.filter((w) => !w.big).length % 2 === 0);
     siteList.hidden = !sites.length;
     $('sites-title').hidden = !sites.length || !groups.length; // only needed when it follows the art
 

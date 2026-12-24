@@ -363,20 +363,38 @@ html:not(.js) .flight, .no-webgl .flight, .reduced .flight { display: none; }
 
 /* ---------- Websites ---------- */
 .sites { background: var(--ink); padding: clamp(80px, 12vw, 160px) 0; }
+/* Website stories: one large picture, then the problem, the idea and what changed. The whole card is the link. */
 .site-list { display: grid; gap: 24px; }
-@media (min-width: 900px) { .site-list { grid-template-columns: 1fr 1fr; } .site-open { min-height: 0; } }
-.site { border: 1px solid var(--line-dark); border-radius: 20px; overflow: hidden; background: var(--ink-2); display: flex; flex-direction: column; }
-.site-frame { max-width: 100%; background: radial-gradient(70% 70% at 70% 40%, rgba(61,92,255,.55), transparent 70%), radial-gradient(40% 50% at 25% 70%, rgba(255,197,61,.25), transparent 70%), #0A1020; position: relative; }
+.site { position: relative; border: 1px solid var(--line-dark); border-radius: 20px; overflow: hidden; background: var(--ink-2); display: flex; flex-direction: column; transition: border-color .2s; }
+.site-frame { position: relative; display: flex; flex-direction: column; min-width: 0; background: #0A1020; }
 .site-bar { display: flex; align-items: center; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--line-dark); }
 .site-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(232,235,241,.25); }
-.site-bar span { margin-left: 10px; font: 600 .72rem var(--f); color: var(--slate); letter-spacing: .04em; }
-.site-mock { position: absolute; inset: 34px 0 0; display: grid; place-items: center; }
-.site-shot { width: 100%; display: block; }
-.site-mock span { font: 800 clamp(2.6rem, 7vw, 5.5rem)/1 var(--f-black); color: var(--paper); }
-.site-body { padding: 26px; display: grid; gap: 10px; align-content: start; }
+.site-bar span { margin-left: 10px; font: 600 .78rem/1.2 var(--f); color: var(--slate); letter-spacing: .02em; }
+.site-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; }
+.site-body { flex: 1; padding: 26px; display: grid; gap: 10px; align-content: start; justify-items: start; }
 .site-body h3 { font-size: var(--step-2); }
 .site-body p { color: var(--text-dim); }
-.site-tech { color: var(--slate) !important; font: 600 .78rem var(--f); letter-spacing: .06em; text-transform: lowercase; }
+.site-body .site-about { color: var(--slate); font-size: .92rem; }
+.site-story { display: grid; gap: 10px; margin: 6px 0 10px; }
+.site-story p { max-width: 52ch; text-wrap: pretty; }
+.site-story p:first-child { color: var(--paper); font-size: var(--step-1); font-weight: 600; line-height: 1.4; }
+.site-body .site-tech { color: var(--slate); font-size: .8rem; }
+.site-go { position: static; }
+.site-go::after { content: ""; position: absolute; inset: 0; border-radius: 20px; } /* stretches the link over the whole card */
+.site-go:active { transform: none; }
+.site-told:active { border-color: var(--court); }
+@media (hover: hover) {
+  .site-told:hover { border-color: rgba(255, 197, 61, .55); }
+  .site-told:hover .site-go { background: var(--paper); color: var(--ink); }
+}
+@media (min-width: 900px) {
+  .site-list { grid-template-columns: 1fr 1fr; }
+  .site-open { min-height: 0; }
+  .site-big { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .site-big .site-shot { flex: 1; height: auto; min-height: 0; }
+  .site-big .site-body { align-content: center; padding: 32px 36px; }
+  .site-told:not(.site-big) .site-go { align-self: end; }
+}
 .site-list.even .site-open { grid-column: 1 / -1; min-height: 0; }
 .site-open { border-style: dashed; background: transparent; justify-content: flex-end; min-height: 300px; }
 .site-price { color: var(--court) !important; font-weight: 600; }
