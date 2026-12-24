@@ -168,25 +168,27 @@ main, .nav, .foot { position: relative; z-index: 1; }
 /* ---------- The first screen on computers ----------
    The wordmark, the question and all three cards with their prices fit without scrolling.
    The numbers here say how much room the cards need. The wordmark gets everything that's left, so it is as big as the screen allows.
-   On a short screen the gaps and the pictures give way first. (svh = one hundredth of the screen's height) */
+   On a short screen the gaps and the pictures give way first. */
 :root {
+  --screen: 100vh;                                                   /* height of the screen */
   --give: 12px;                                                      /* loosens the gaps: 0 on a 720 tall screen, 12px from 1080 up */
   --ask: clamp(2.4rem, 1.7rem + 2.6vw, 4rem);                        /* size of "what do you need?" */
 }
+@supports (height: 1svh) { :root { --screen: 100svh; } }              /* what's left of it while a phone's or tablet's browser bars show. Older browsers don't know this one */
 @media (min-width: 760px) {
   :root {
-    --give: clamp(0px, (100svh - 720px) / 30, 12px);
-    --ask: min(clamp(2.4rem, 1.7rem + 2.6vw, 4rem), 6.6svh);
-    --pic: clamp(104px, min(22svh - 22px, 15.33vw - 8px), 205px);    /* height of the picture on each card */
+    --give: clamp(0px, (var(--screen) - 720px) / 30, 12px);
+    --ask: min(clamp(2.4rem, 1.7rem + 2.6vw, 4rem), .066 * var(--screen));
+    --pic: clamp(104px, min(.22 * var(--screen) - 22px, 15.33vw - 8px), 205px);    /* height of the picture on each card */
     --cards: calc(var(--pic) + var(--ask) + 5.05rem + 75px + 3.6 * var(--give)); /* the question and the cards, with a little air under them */
-    --hero-h: clamp(300px, 100svh - var(--cards), 59svh);
+    --hero-h: clamp(300px, var(--screen) - var(--cards), .59 * var(--screen));
   }
 }
 @media (min-width: 760px) and (max-width: 959px) { :root { --cards: calc(var(--pic) + var(--ask) + 10.1rem + 75px + 3.6 * var(--give)); } } /* narrow cards: the words take two lines */
 
 /* ---------- Hero ---------- */
 .hero {
-  position: relative; min-height: var(--hero-h, max(290px, 38svh));
+  position: relative; min-height: var(--hero-h, max(290px, .38 * var(--screen)));
   display: grid; grid-template-rows: auto minmax(100px, 1fr) auto;
   padding: calc(var(--nav-h) + 12px + .67 * var(--give)) var(--gutter) calc(8px + .67 * var(--give));
 }
@@ -303,7 +305,7 @@ html[data-picked] :is(.proof, .flight) { display: none; }
 .no-pic-text { padding: 16px; text-align: center; color: var(--text-dim); font: 600 .95rem var(--f); }
 
 /* page not found */
-.lost { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 24px; max-width: 820px; margin: 0 auto; padding: 40px var(--gutter); }
+.lost { min-height: var(--screen); display: grid; align-content: center; justify-items: start; gap: 24px; max-width: 820px; margin: 0 auto; padding: 40px var(--gutter); }
 .lost h1 { font-size: var(--display); }
 .lost p:not(.wordmark) { color: var(--text-dim); font-size: var(--step-1); }
 
