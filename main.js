@@ -114,24 +114,44 @@ function syncReach() {
   document.getElementById('field-email').hidden = phone;
   fPhone.required = phone;
   fEmail.required = !phone;
-  fPhone.setCustomValidity('');
 }
 form.querySelectorAll('input[name="reach"]').forEach((r) => r.addEventListener('change', syncReach));
+window.addEventListener('pageshow', syncReach); // the browser may have kept "phone" picked from before
 syncReach();
+sendBtn.disabled = false;
+
+/* What can be wrong with each answer, in plain words. '' means it's fine */
+const digits = (f) => f.value.replace(/\D/g, '').length;
+const problem = {
+  name: (f) => (f.value.trim() ? '' : 'Add your name so I know who to write back to.'),
+  email: (f) => (!f.value.trim() ? 'Add your email so I can write back.'
+    : f.checkValidity() && /@.+\..{2,}$/.test(f.value.trim()) ? '' : 'That email looks unfinished. It should look like name@example.com.'),
+  phone: (f) => (!f.value.trim() ? 'Add your number so I can call or text.'
+    : digits(f) >= 10 && digits(f) <= 15 ? '' : 'Add the whole number with the area code, like (414) 555-0123.'),
+  topic: (f) => (f.value ? '' : 'Pick one. "Something else" is fine too.'),
+  message: (f) => (f.value.trim() ? '' : 'Tell me a little about what you need.'),
+};
+function check(f) { // shows or clears the message under one field
+  const text = problem[f.name](f);
+  const note = document.getElementById(`e-${f.name}`);
+  note.textContent = text;
+  note.hidden = !text;
+  if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
+  return !text;
+}
+// once a field has been marked, it clears as soon as it's fixed
+form.addEventListener('input', (e) => {
+  if (e.target.getAttribute('aria-invalid') !== 'true' || !check(e.target)) return;
+  if (!form.querySelector('[aria-invalid="true"]')) statusEl.textContent = '';
+});
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const digits = fPhone.value.replace(/\D/g, '');
-  fPhone.setCustomValidity(fPhone.required && (digits.length < 10 || digits.length > 15) ? 'Enter a full phone number with area code.' : '');
-  const fields = [...form.querySelectorAll('input[required], select[required], textarea[required]')];
-  const bad = fields.find((f) => !f.checkValidity());
-  fields.forEach((f) => f.setAttribute('aria-invalid', String(!f.checkValidity())));
-  if (bad) {
-    statusEl.textContent = bad.type === 'email' && bad.value ? 'Check your email address, it looks incomplete.'
-      : bad.type === 'tel' && bad.value ? 'Enter a full phone number with area code.'
-      : 'Fill in every field so I can reply.';
+  const wrong = [...form.querySelectorAll('input[required], select[required], textarea[required]')].filter((f) => !check(f));
+  if (wrong.length) {
+    statusEl.textContent = wrong.length === 1 ? 'Almost there. One thing to fix above.' : `Almost there. ${wrong.length} things to fix above.`;
     statusEl.dataset.state = 'error';
-    bad.focus();
+    wrong[0].focus();
     return;
   }
   if (form._honey.value) return; // bots fill hidden fields
@@ -146,6 +166,7 @@ form.addEventListener('submit', async (e) => {
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
       method: 'POST',
+      signal: AbortSignal.timeout?.(20000), // no answer in 20 seconds counts as not sent
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         ...data,
@@ -164,10 +185,11 @@ form.addEventListener('submit', async (e) => {
     showSent(data);
     form.reset();
   } catch (err) {
-    statusEl.innerHTML = '';
-    statusEl.append('That did not go through. Email me directly at ');
-    const a = document.createElement('a'); a.href = `mailto:${CONTACT_EMAIL}`; a.textContent = CONTACT_EMAIL;
-    statusEl.append(a, '.');
+    // nothing typed is lost: it stays on the card, and the email link carries it along
+    const a = document.createElement('a');
+    a.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`${data.topic} request from ${data.name}`)}&body=${encodeURIComponent(data.message)}`;
+    a.textContent = 'email it to me';
+    statusEl.replaceChildren("That didn't send. Your message is still here, so try again or ", a, '.');
     statusEl.dataset.state = 'error';
   } finally {
     sendBtn.disabled = false;

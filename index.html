@@ -337,7 +337,7 @@
               </div>
               <div class="postmark" aria-hidden="true"><span>archived studio</span></div>
               <p class="reply-to">To: <b>archived studio</b><span>Milwaukee, WI</span></p>
-              <div class="field"><label for="f-name">your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+              <div class="field"><label for="f-name">your name</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name"><p class="field-err" id="e-name" hidden></p></div>
               <fieldset class="reach">
                 <legend>how should I reach you?</legend>
                 <div class="reach-opts">
@@ -345,19 +345,22 @@
                   <label class="reach-opt"><input type="radio" name="reach" value="phone"><span>phone / text</span></label>
                 </div>
               </fieldset>
-              <div class="field" id="field-email"><label for="f-email">your email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-              <div class="field" id="field-phone" hidden><label for="f-phone">your phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(414) 555-0123"></div>
+              <div class="field" id="field-email"><label for="f-email">your email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="field-err" id="e-email" hidden></p></div>
+              <div class="field" id="field-phone" hidden><label for="f-phone">your phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(414) 555-0123" aria-describedby="e-phone"><p class="field-err" id="e-phone" hidden></p></div>
               <div class="field"><label for="f-topic">what do you need?</label>
-                <select id="f-topic" name="topic" required>
+                <select id="f-topic" name="topic" required aria-describedby="e-topic">
                   <option value="">Pick one</option>
                   <option>Thumbnail + icon package</option><option>Thumbnail or icon</option><option>Graphic design</option>
                   <option>Flyer</option><option>Logos</option><option>Clothing designs</option><option>Website</option><option>3D website</option><option>Booking site</option><option>Something else</option>
                 </select>
+                <p class="field-err" id="e-topic" hidden></p>
               </div>
-              <div class="field"><label for="f-msg">message</label><textarea id="f-msg" name="message" rows="5" required placeholder="Your business or game, what you need and when you need it."></textarea></div>
+              <div class="field"><label for="f-msg">message</label><textarea id="f-msg" name="message" rows="5" required aria-describedby="e-message" placeholder="Your business or game, what you need and when you need it."></textarea><p class="field-err" id="e-message" hidden></p></div>
               <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
               <div class="reply-actions">
-                <button class="btn btn-solid" type="submit" id="f-send">send message</button>
+                <!-- main.js switches this button on. Until then it can't send a half-finished message anywhere. -->
+                <button class="btn btn-solid" type="submit" id="f-send" disabled>send message</button>
+                <noscript><p class="form-status">The card needs JavaScript. Email me instead: <a href="mailto:archivedstudio.mke@gmail.com">archivedstudio.mke@gmail.com</a></p></noscript>
                 <p class="form-status" id="f-status" role="status" aria-live="polite"></p>
               </div>
             </div>

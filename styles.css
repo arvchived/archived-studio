@@ -535,12 +535,15 @@ html:not(.js) .flight, .no-webgl .flight, .reduced .flight { display: none; }
 .field select { appearance: none; background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 8px center / 7px 7px no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink) 50%) right 2px center / 7px 7px no-repeat; padding-right: 26px; cursor: pointer; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--volt); box-shadow: 0 1.5px 0 var(--volt); }
 .field textarea:focus { box-shadow: 0 0 0 1.5px var(--volt); }
-.field [aria-invalid="true"] { border-color: var(--err); }
+.field [aria-invalid="true"] { border-color: var(--err); box-shadow: 0 1.5px 0 var(--err); }
+.field textarea[aria-invalid="true"] { box-shadow: 0 0 0 1.5px var(--err); }
+.field-err { font-size: .92rem; font-weight: 600; line-height: 1.45; color: var(--err); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .reply-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .reply .btn-solid { background: var(--ink); color: var(--paper); border-radius: 2px; min-width: 190px; }
 .reply .btn-solid:hover { background: var(--volt); }
 .reply .btn-solid:disabled { opacity: .6; cursor: progress; }
+.form-status a { color: inherit; }
 .form-status { font-size: .95rem; max-width: 40ch; font-weight: 600; }
 .form-status[data-state="ok"] { color: #1F7A4A; }
 .form-status[data-state="error"] { color: var(--err); }
