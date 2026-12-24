@@ -15,7 +15,7 @@ a{color:inherit}
 .btn:hover{background:#A30F14}.btn:active{transform:scale(.97)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:50;background:#fff;padding:12px}
-input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;scroll-margin-bottom:100px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 header{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--y)}
@@ -45,14 +45,31 @@ header nav a,header .btn,.logo{white-space:nowrap}
 .tel{font-weight:700;text-underline-offset:5px;padding:12px 0}
 .small{font-size:15px}
 @media(max-width:760px){
-  .stage{background:radial-gradient(70% 24% at 50% 24%,#FFD45C 0,rgb(255 212 92 / 0) 100%),var(--y)}
-  #still{right:0;top:56px;width:min(100vw,calc(47svh - 66px))}
-  .step{align-items:flex-end}
-  .step>.in{position:relative;background:var(--y);padding-block:24px 92px;min-height:57svh}.step>.in::before{content:"";position:absolute;inset:auto 0 100%;height:28px;background:linear-gradient(rgb(246 185 26 / 0),var(--y))}
-  .step .txt,#top .txt{width:100%;gap:16px}
-  .step{min-height:112svh}#top{min-height:100svh;padding-top:60px}#top .tel{display:none}
+  .step .txt{gap:16px}#top .tel{display:none}
   .tag{font-size:13px;padding:5px 9px}.tag::after{height:16px}
 }
+/* Phones held upright: the wheel stays pinned at the top, always whole, and the words slide up under its soft edge.
+   --cut is where the wheel's part of the screen ends. --hold is how far you scroll while a caption stands still.
+   --tall is each caption's height, filled in by wheel.js, so a long caption shows its end before it stops */
+@media(max-width:760px) and (min-height:481px){
+  .show{--screen:100vh;--cut:clamp(214px,.62*var(--screen) - 130px,420px);--hold:calc(.36*var(--screen));--pic:min(100vw,(var(--cut) - 86px)*1.13)}
+  @supports(height:1svh){.show{--screen:100svh}}  /* the height that's left while the browser's bars show. Older iPhones don't know it and use vh */
+  .rail{z-index:1;pointer-events:none}
+  .stage{height:calc(var(--cut) + 16px);pointer-events:auto;background:radial-gradient(closest-side,#FFD45C,rgb(255 212 92 / 0)) 50% 60px/140% calc(var(--cut) - 60px) no-repeat var(--y);--soft:linear-gradient(#000 calc(100% - 38px),rgb(0 0 0 / .72) calc(100% - 27px),rgb(0 0 0 / .3) calc(100% - 15px),rgb(0 0 0 / .08) calc(100% - 6px),transparent);-webkit-mask-image:var(--soft);mask-image:var(--soft)}
+  #mv{--end:linear-gradient(#000 94%,transparent);-webkit-mask-image:var(--end);mask-image:var(--end)}  /* the flying tire runs past the bottom of its picture: fade it instead of a flat cut */
+  .stage::after{content:"";position:absolute;z-index:3;inset:0;background:var(--y);opacity:var(--gone,0)}  /* fades the wheel out as it leaves (--gone goes from 0 to 1) */
+  .show::before{content:"";display:block;position:sticky;z-index:2;top:60px;height:12px;margin-bottom:-12px;pointer-events:none;background:linear-gradient(var(--y),rgb(246 185 26 / 0))}  /* soft edge under the shop's header */
+  #still{right:0;width:var(--pic);top:calc(var(--cut)/2 + 29px - .496*var(--pic))}
+  .step{display:block;min-height:0;scroll-margin-top:calc(var(--cut) - 60px)}
+  .step::after{content:"";display:block;height:var(--hold)}
+  .step :is(a,input){scroll-margin-top:calc(var(--cut) - 40px)}  /* keyboard: whatever is picked lands below the wheel, not under it */
+  .step>.in{position:sticky;top:min(var(--cut),var(--screen) - 68px - var(--tall,0px));padding-block:24px 32px}
+  .step .txt,#top .txt{width:100%}
+  #top{padding-top:var(--cut)}#check::after{content:none}
+  .gauge{grid-template-columns:1fr auto;align-items:center}.gauge input,.gauge p{grid-column:1/-1}
+}
+@media(max-width:760px) and (min-height:481px) and (max-height:760px){#top .row{display:none}.tag{font-size:12px;padding:4px 7px}}  /* short phones: the bar at the bottom has the same button */
+@media(max-width:760px) and (min-height:481px) and (max-height:620px){.step h2{font-size:34px}.step .txt,#top .txt{gap:12px}.step .txt>p{font-size:16px;line-height:1.5}.step .gauge{padding-block:12px}}
 
   .gauge,.ans{box-shadow:0 1px 2px rgb(74 48 0 / .16),0 16px 40px -12px rgb(74 48 0 / .34)}
   .gauge{width:100%;max-width:540px;background:#fff;border-radius:8px;padding:24px;display:grid;gap:12px}
@@ -79,7 +96,8 @@ header nav a,header .btn,.logo{white-space:nowrap}
   .drive{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-weight:700;font-size:15px;line-height:1.2}
   .drive span{padding-top:12px;border-top:8px solid var(--line);color:var(--steel)}
   .drive .on{color:var(--ink);border-color:var(--ink)}.drive .on.bad{border-color:var(--red);color:var(--red)}
-  @media(max-width:760px){#check .txt{width:100%}.ans{padding:16px}.pick label{font-size:15px;padding:8px 12px}}
+  @media(max-width:760px) and (min-height:481px){#check .txt{width:100%}}
+  @media(max-width:760px){.ans{padding:16px}.pick label{font-size:15px;padding:8px 12px}}
 
 #prices{background:#fff;padding-block:clamp(64px,9vw,120px)}
 #prices .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:start}
@@ -125,7 +143,7 @@ footer a{text-underline-offset:5px}
 .bar{display:none}
 @media(max-width:760px){html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}footer{padding-bottom:112px}
 .bar{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:auto 1fr;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink)}
-.bar a{min-height:48px}.bar .call{display:inline-flex;align-items:center;padding:0 20px;background:#fff;color:var(--ink);border-radius:6px;font-weight:700;text-decoration:none}}
+.bar a{min-height:48px}.bar .btn{padding:0 12px}.bar .call{display:inline-flex;align-items:center;padding:0 20px;background:#fff;color:var(--ink);border-radius:6px;font-weight:700;text-decoration:none}}
 
 /* ---------- The strip at the very top: this is a concept, and here is the way back.
    It scrolls away with the page, and the shop's own header stays. ---------- */
@@ -138,6 +156,7 @@ header{position:sticky;top:calc(-1*var(--strip))}
 .concept a:hover{text-decoration:underline;text-underline-offset:5px}
 .concept a:focus-visible{outline-color:#FFC53D;outline-offset:0}
 .concept a,.concept svg{flex:none}
+header:has(.concept a:focus-visible){top:0}  /* keyboard: the strip comes back when its link is reached */
 .concept svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:760px){:root{--strip:52px}.concept{font-size:12.5px}.concept .in{gap:12px}.concept p{text-align:right}}
 header{margin-bottom:-72px}  /* the shop header floats over the film, as before */
