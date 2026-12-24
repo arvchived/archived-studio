@@ -373,12 +373,12 @@ html:not(.js) .flight, .no-webgl .flight, .reduced .flight { display: none; }
 .site-shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; }
 .site-body { flex: 1; padding: 26px; display: grid; gap: 10px; align-content: start; justify-items: start; }
 .site-body h3 { font-size: var(--step-2); }
-.site-body p { color: var(--text-dim); }
-.site-body .site-about { color: var(--slate); font-size: .92rem; }
-.site-story { display: grid; gap: 10px; margin: 6px 0 10px; }
+.site-body p { color: var(--text-dim); font-size: 1rem; line-height: 1.6; }
+.site-body .site-about { color: var(--slate); font-size: .92rem; text-wrap: balance; }
+.site-story { display: grid; gap: 8px; margin: 6px 0 10px; }
 .site-story p { max-width: 52ch; text-wrap: pretty; }
-.site-story p:first-child { color: var(--paper); font-size: var(--step-1); font-weight: 600; line-height: 1.4; }
-.site-body .site-tech { color: var(--slate); font-size: .8rem; }
+.site-story p:first-child { color: var(--paper); font-size: 1.14rem; font-weight: 600; line-height: 1.42; }
+.site-body .site-tech { color: var(--slate); font-size: .8rem; margin-top: 2px; }
 .site-go { position: static; }
 .site-go::after { content: ""; position: absolute; inset: 0; border-radius: 20px; } /* stretches the link over the whole card */
 .site-go:active { transform: none; }
@@ -390,10 +390,11 @@ html:not(.js) .flight, .no-webgl .flight, .reduced .flight { display: none; }
 @media (min-width: 900px) {
   .site-list { grid-template-columns: 1fr 1fr; }
   .site-open { min-height: 0; }
-  .site-big { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
-  .site-big .site-shot { flex: 1; height: auto; min-height: 0; }
-  .site-big .site-body { align-content: center; padding: 32px 36px; }
-  .site-told:not(.site-big) .site-go { align-self: end; }
+}
+@media (min-width: 1200px) { /* wide enough to put the story beside a large picture */
+  .site-big { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  .site-big .site-shot { flex: 1; min-height: 0; }
+  .site-big .site-body { align-content: center; padding: 24px 32px; }
 }
 .site-list.even .site-open { grid-column: 1 / -1; min-height: 0; }
 .site-open { border-style: dashed; background: transparent; justify-content: flex-end; min-height: 300px; }

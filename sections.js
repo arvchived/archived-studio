@@ -71,9 +71,9 @@
   function siteCard(w) {
     const outside = /^https?:/.test(w.link || '');
     return el('li', { class: `site site-told${w.big ? ' site-big' : ''}` },
-      el('div', { class: 'site-frame' },
+      w.file ? el('div', { class: 'site-frame' },
         el('div', { class: 'site-bar', 'aria-hidden': 'true' }, el('i'), el('i'), el('i'), el('span', {}, w.address || '')),
-        picture({ ...copies(w.file, SITE, w.big ? { sizes: '(min-width: 900px) 690px, calc(100vw - 34px)' } : {}), class: 'site-shot', alt: w.describe || '', loading: 'lazy' }, 'picture not available')),
+        picture({ ...copies(w.file, SITE, w.big ? { sizes: '(min-width: 1200px) 720px, (min-width: 900px) 572px, calc(100vw - 34px)' } : {}), class: 'site-shot', alt: w.describe || '', loading: 'lazy' }, 'picture not available')) : null,
       el('div', { class: 'site-body' },
         el('h3', {}, w.title),
         w.about ? el('p', { class: 'site-about' }, w.about) : null,

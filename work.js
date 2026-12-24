@@ -169,14 +169,13 @@ window.ARCHIVED = {
       in: ['websites'],
     },
     {
-      kind: 'website', file: 'site-archived-studio', address: 'archived-studio.vercel.app',
+      kind: 'website',                     // no picture: people are already looking at it
       title: 'archived studio',
       about: "This site. You're on it.",
       story: [
         'This site used to show everybody everything, whether they ran a shop or a game.',
         'Now it asks what you need first, then shows only that work and its prices.',
       ],
-      describe: 'The first screen of this site: the word archived in dots, above the choices.',
       link: '#top', linkText: 'Back to the first screen',
       madeWith: 'Three.js, GSAP and Lenis',
       in: ['websites'],
