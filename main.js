@@ -135,7 +135,7 @@ const problem = {
   name: (f) => (f.value.trim() ? '' : 'Add your name so I know who to write back to.'),
   email: (f) => (!f.value.trim() ? 'Add your email so I can write back.'
     : f.checkValidity() && /@.+\..{2,}$/.test(f.value.trim()) ? '' : 'That email looks unfinished. It should look like name@example.com.'),
-  phone: (f) => (!f.value.trim() ? 'Add your number so I can call or text.'
+  phone: (f) => (!f.value.trim() ? 'Add your number so I can text you.'
     : digits(f) >= 10 && digits(f) <= 15 ? '' : 'Add the whole number with the area code, like (414) 555-0123.'),
   topic: (f) => (f.value ? '' : 'Pick one. "Something else" is fine too.'),
   message: (f) => (f.value.trim() ? '' : 'Tell me a little about what you need.'),
