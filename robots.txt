@@ -1,0 +1,5 @@
+# Search engines are welcome. The made-up concept shops ask not to be listed on their own pages.
+User-agent: *
+Allow: /
+
+Sitemap: https://archived-studio.vercel.app/sitemap.xml
