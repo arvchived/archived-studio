@@ -143,3 +143,5 @@ header{position:sticky;top:calc(-1*var(--strip))}
 header{margin-bottom:-72px}  /* the shop header floats over the film, as before */
 .logo{min-height:44px}footer .row a{padding-block:10px}
 @media(max-width:760px){header{margin-bottom:-60px}}
+@media(max-width:359px){.concept svg{display:none}.concept .in{gap:8px}}  /* tiny phones: the words need the room */
+.skip{display:inline-flex;align-items:center;min-height:44px}

@@ -153,3 +153,4 @@ header{position:sticky;top:calc(-1*var(--strip))}
 .concept svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:560px){:root{--strip:52px}.concept{font-size:12.5px}.concept .in{gap:12px}.concept p{text-align:right}}
 footer .row a{display:inline-block;padding-block:10px}
+@media(max-width:359px){.concept svg{display:none}.concept .in{gap:8px}}  /* tiny phones: the words need the room */
