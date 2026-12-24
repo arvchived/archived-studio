@@ -255,7 +255,7 @@ main, .nav, .foot { position: relative; z-index: 1; }
 .view-empty b { display: block; margin-bottom: 8px; font: 700 1.8rem/1 var(--f-black); color: var(--paper); }
 html[data-picked] :is(.proof, .flight) { display: none; }
 /* until sections.js has filled them in, the parts under the picker wait out of sight */
-.js:not(.ready) :is(.proof, .flight, .view, .foot) { display: none; }
+.js:not(.ready) #pick ~ *, .js:not(.ready) .foot { display: none; }
 .archive[hidden] + .sites { padding-top: 0; }
 .sites[hidden] + .services { padding-top: clamp(64px, 9vw, 120px); }
 .sites .group-title { margin: 0 0 24px; }
