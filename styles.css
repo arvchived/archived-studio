@@ -165,16 +165,35 @@ main, .nav, .foot { position: relative; z-index: 1; }
 .btn-line { border: 1.5px solid currentColor; background: transparent; color: inherit; }
 .btn-line:hover { background: var(--paper); color: var(--ink); }
 
+/* ---------- The first screen on computers ----------
+   The wordmark, the question and all three cards with their prices fit without scrolling.
+   The numbers here say how much room the cards need. The wordmark gets everything that's left, so it is as big as the screen allows.
+   On a short screen the gaps and the pictures give way first. (svh = one hundredth of the screen's height) */
+:root {
+  --give: 12px;                                                      /* loosens the gaps: 0 on a 720 tall screen, 12px from 1080 up */
+  --ask: clamp(2.4rem, 1.7rem + 2.6vw, 4rem);                        /* size of "what do you need?" */
+}
+@media (min-width: 760px) {
+  :root {
+    --give: clamp(0px, (100svh - 720px) / 30, 12px);
+    --ask: min(clamp(2.4rem, 1.7rem + 2.6vw, 4rem), 6.6svh);
+    --pic: clamp(104px, min(22svh - 22px, 15.33vw - 8px), 205px);    /* height of the picture on each card */
+    --cards: calc(var(--pic) + var(--ask) + 5.05rem + 75px + 3.6 * var(--give)); /* the question and the cards, with a little air under them */
+    --hero-h: clamp(300px, 100svh - var(--cards), 59svh);
+  }
+}
+@media (min-width: 760px) and (max-width: 959px) { :root { --cards: calc(var(--pic) + var(--ask) + 10.1rem + 75px + 3.6 * var(--give)); } } /* narrow cards: the words take two lines */
+
 /* ---------- Hero ---------- */
 .hero {
-  position: relative; height: 59svh; min-height: 400px;
-  display: grid; grid-template-rows: auto 1fr auto;
-  padding: calc(var(--nav-h) + 20px) var(--gutter) 16px;
+  position: relative; min-height: var(--hero-h, max(290px, 38svh));
+  display: grid; grid-template-rows: auto minmax(100px, 1fr) auto;
+  padding: calc(var(--nav-h) + 12px + .67 * var(--give)) var(--gutter) calc(8px + .67 * var(--give));
 }
 /* what the studio does, in plain words, right under the wordmark */
-.hero-line { padding-top: 14px; text-align: center; font: 600 clamp(1.1rem, 1rem + .6vw, 1.5rem)/1.35 var(--f); text-transform: none; text-wrap: balance; }
+.hero-line { padding-top: calc(5px + .75 * var(--give)); text-align: center; font: 600 clamp(1.1rem, 1rem + .6vw, 1.5rem)/1.35 var(--f); text-transform: none; text-wrap: balance; }
 .hero-line > span:not(.sr-only) { display: inline-block; }
-.hero-top { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line-dark); padding-top: 12px; }
+.hero-top { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line-dark); padding-top: calc(8px + var(--give) / 3); }
 .hero-word { position: relative; display: grid; place-items: center; min-height: 0; }
 /* the still wordmark. 92% and 90% are the same numbers stage.js uses, so the dots land exactly on top of it */
 .hero-solid { position: absolute; left: 4%; top: 5%; width: 92%; height: 90%; fill: var(--paper); transition: opacity .6s ease-out; }
@@ -183,12 +202,17 @@ main, .nav, .foot { position: relative; z-index: 1; }
   position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%);
   font: 700 .8rem var(--f); letter-spacing: .6em; text-transform: lowercase; color: var(--court); padding-left: .6em; white-space: nowrap;
 }
+@media (min-width: 760px) {
+  /* "studio" sits right beside the tail of the h, however big the wordmark is. cqw and cqh = one hundredth of the box around the word */
+  .hero-word { container-type: size; }
+  .hero-studio { --word: min(92cqw, 346cqh); left: calc(50% - .011 * var(--word) + 12px); top: calc(50% + .112 * var(--word)); bottom: auto; transform: translateY(-50%); padding-left: 0; }
+}
 
 /* ---------- Picker (what do you need?) ---------- */
-.pick { padding: 16px var(--gutter) clamp(80px, 14vh, 140px); }
+.pick { padding: calc(4px + var(--give)) var(--gutter) clamp(80px, 14vh, 140px); }
 .pick-inner { max-width: var(--max); margin: 0 auto; }
-.pick-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; margin-bottom: 24px; }
-.pick-head h2 { font-size: clamp(2.4rem, 1.7rem + 2.6vw, 4rem); }
+.pick-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; margin-bottom: calc(12px + var(--give)); }
+.pick-head h2 { font-size: var(--ask); }
 .pick-head p { color: var(--text-dim); font-size: var(--step-1); font-weight: 500; }
 .pick-list { display: grid; gap: 12px; }
 .pick-card {
@@ -199,14 +223,14 @@ main, .nav, .foot { position: relative; z-index: 1; }
 .pick-card:active { transform: scale(.985); }
 .pick-card:focus-visible { border-radius: 20px; }
 .pick-img { display: block; overflow: hidden; min-height: 104px; position: relative; }
-.pick-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.pick-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; } /* faces stay in view when the picture is low */
+.pick-img:not(.frame) img { object-position: 50% 10%; } /* website pictures: keep their heading */
 .pick-txt { display: grid; align-content: center; gap: 4px; padding: 14px 16px; }
 .pick-txt b { font: 700 1.7rem/1 var(--f-black); }
 .pick-desc { color: var(--text-dim); font-size: .95rem; line-height: 1.4; font-weight: 500; }
 .pick-from { color: var(--court); font-weight: 700; font-size: .95rem; }
 .pick-all { margin-top: 24px; color: var(--text-dim); }
 @media (max-width: 759px) {
-  .hero { height: 38svh; min-height: 290px; }
   .pick { padding-top: 8px; }
   .pick-head { margin-bottom: 16px; }
   .pick-card { grid-template-columns: 96px 1fr; }
@@ -215,9 +239,9 @@ main, .nav, .foot { position: relative; z-index: 1; }
 @media (min-width: 760px) {
   .pick-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .pick-card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .pick-img { aspect-ratio: 16 / 8; }
-  .pick-txt { padding: 20px 22px 22px; gap: 8px; align-content: start; }
-  .pick-txt b { font-size: 2.2rem; }
+  .pick-img { height: var(--pic); min-height: 0; }
+  .pick-txt { padding: calc(14px + .5 * var(--give)) calc(16px + .5 * var(--give)); gap: calc(5px + .25 * var(--give)); align-content: start; }
+  .pick-txt b { font-size: clamp(1.9rem, 3.1vw, 2.2rem); }
 }
 
 .pick:focus, .view:focus { outline: none; }
