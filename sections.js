@@ -2,10 +2,11 @@
    Kept separate from main.js so picking still works if the 3D libraries can't load. */
 (() => {
   const data = window.ARCHIVED;
-  if (!data) return; // work.js is missing or has a typo: the fallback text in index.html stays up
-
   const $ = (id) => document.getElementById(id);
   const root = document.documentElement;
+  root.classList.add('js');
+  if (!data) { $('pick-fallback').hidden = false; return; } // work.js is missing or has a typo: say so instead of showing nothing
+
   const ALL = 'everything';
   const sections = data.sections;
   const byId = (id) => sections.find((s) => s.id === id);
@@ -83,10 +84,26 @@
     el('a', { class: 'pick-card', href: href(s.id), 'data-pick': s.id },
       el('span', { class: `pick-img${/site-/.test(s.image || '') ? '' : ' frame'}` }, s.image ? picture({ src: s.image, alt: '' }, '') : null),
       el('span', { class: 'pick-txt' }, el('b', {}, s.card || s.button), s.about ? el('span', { class: 'pick-desc' }, s.about) : null, s.price ? el('span', { class: 'pick-from' }, s.price) : null)))));
+  $('pick-all').hidden = false;
+
+  /* ---------- The address bar: ?for=websites ---------- */
+  function fromUrl() {
+    const raw = new URLSearchParams(location.search).get('for');
+    if (raw === null) return { id: '' };
+    const id = raw.trim().toLowerCase().replace(/[\s_]+/g, '-').replace(/\/+$/, '');
+    if (!id) return { id: '' };
+    return id === ALL || byId(id) ? { id } : { id: '', unknown: true };
+  }
+  const setUrl = (id) => {
+    if (id !== fromUrl().id || location.hash) history.pushState(null, '', id ? href(id) : location.pathname);
+  };
+  root.toggleAttribute('data-picked', !!byId(fromUrl().id)); // a /?for= link never draws the parts it hides
+
+  /* ---------- Everything below the picker. Runs as soon as the whole page has been read ---------- */
+  function theRest() {
   $('tabs-list').replaceChildren(
     el('li', {}, el('a', { class: 'tab-start', href: './', 'data-pick': '' }, el('span', { 'aria-hidden': 'true' }, '↑'), 'start')),
     ...[...sections, { id: ALL, button: data.everything.button }].map((s) => el('li', {}, el('a', { href: href(s.id), 'data-pick': s.id }, s.button))));
-  $('pick-all').hidden = false;
   $('tabs').hidden = false;
 
   /* ---------- Show one section (or everything) ---------- */
@@ -164,18 +181,6 @@
     else { goTo(null, instant); $('pick').focus({ preventScroll: true }); }
   }
 
-  /* ---------- The address bar: ?for=websites ---------- */
-  function fromUrl() {
-    const raw = new URLSearchParams(location.search).get('for');
-    if (raw === null) return { id: '' };
-    const id = raw.trim().toLowerCase().replace(/[\s_]+/g, '-').replace(/\/+$/, '');
-    if (!id) return { id: '' };
-    return id === ALL || byId(id) ? { id } : { id: '', unknown: true };
-  }
-  const setUrl = (id) => {
-    if (id !== fromUrl().id || location.hash) history.pushState(null, '', id ? href(id) : location.pathname);
-  };
-
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest('a');
@@ -213,4 +218,8 @@
     document.fonts?.ready.then(() => requestAnimationFrame(land)); // fonts can nudge the layout above it
     addEventListener('load', land, { once: true });
   }
+  } // end of theRest
+
+  if (document.readyState === 'loading') document.addEventListener('readystatechange', theRest, { once: true });
+  else theRest();
 })();

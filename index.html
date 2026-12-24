@@ -95,11 +95,17 @@
           <p>Pick one to see that work and its prices.</p>
         </header>
         <ul class="pick-list" id="pick-list" role="list">
-          <li class="pick-fallback">The work didn't load. Refresh the page, or message me on Instagram: <a href="https://www.instagram.com/noticedyaa/" rel="noopener">@noticedyaa</a>.</li>
+          <li class="pick-fallback" id="pick-fallback" hidden>The work didn't load. Refresh the page, or message me on Instagram: <a href="https://www.instagram.com/noticedyaa/" rel="noopener">@noticedyaa</a>.</li>
         </ul>
+        <noscript><p class="pick-fallback">This part needs JavaScript. You can still see two of my sites, <a href="https://elev8barbershop.com">elev8barbershop.com</a> and <a href="https://finish-line-ged.vercel.app">finish-line-ged.vercel.app</a>, and all the prices are below.</p></noscript>
         <p class="pick-all" id="pick-all" hidden>Just looking? <a class="btn btn-line" href="?for=everything" data-pick="everything">see everything</a></p>
       </div>
     </section>
+
+    <!-- work.js = the list of work and sections (edit this one). sections.js = shows it.
+         They sit right here, under the picker, so its cards are ready before the page below is drawn and nothing jumps. -->
+    <script src="work.js"></script>
+    <script src="sections.js"></script>
 
     <section class="proof" aria-labelledby="proof-title">
       <div class="proof-inner">
@@ -428,10 +434,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- work.js = the list of work and sections (edit this one). sections.js = shows it. -->
-  <script src="work.js"></script>
-  <script src="sections.js"></script>
 
   <dialog id="lightbox" aria-labelledby="lb-title">
     <form method="dialog"><button class="lb-close" aria-label="Close">close</button></form>
