@@ -427,6 +427,8 @@ html[data-picked] :is(.proof, .flight) { display: none; }
 .menu .btn-solid { background: var(--ink); color: var(--paper); }
 .menu .btn-solid:hover { background: var(--volt); }
 .menu :focus-visible { outline-color: var(--volt); }
+.menu .text-link { color: var(--ink); } /* yellow can’t be read on the light card */
+.menu .text-link:hover { color: var(--volt); }
 
 /* ---------- About ---------- */
 .about { background: var(--paper); color: var(--ink); padding: clamp(80px, 12vw, 140px) 0; }
