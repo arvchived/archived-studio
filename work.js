@@ -40,7 +40,7 @@ window.ARCHIVED = {
       price: 'from $15',
       image: 'thumb-season5-toronto',
       heading: 'graphics for games people actually play.',
-      text: "80M+ visits across the Roblox games I've designed for. Pick any piece to see it bigger. [Prices are below].",
+      text: "80M+ visits across the Roblox games I've designed for. Based in Milwaukee, working with studios anywhere. Pick any piece to see it bigger. [Prices are below].",
       prices: ['game'],
     },
     {
