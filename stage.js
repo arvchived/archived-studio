@@ -372,15 +372,7 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
     gsap.to(S, {
       flight: 1, ease: 'none',
       scrollTrigger: {
-        trigger: '.flight', start: 'top top', end: 'bottom bottom', scrub: 0.6,
-        onUpdate: (st) => {
-          const idx = Math.min(PIECES.length - 1, Math.max(0, Math.round(st.progress * (PIECES.length - 1))));
-          if (idx !== lastIdx) {
-            lastIdx = idx;
-            caption.textContent = PIECES[idx].title;
-            count.textContent = `${idx + 1} of ${PIECES.length}`;
-          }
-        },
+        trigger: '.flight', start: 'top 40%', end: 'bottom bottom', scrub: 0.6, // starts early, so the first picture is there when the walk begins
       },
     });
   }
@@ -434,7 +426,7 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
     spin += dt * pace;
 
     const f = picked() ? 0 : S.flight;           // the knot and the walk belong to the full page
-    const enter = Math.min(1, f * 6);            // first ~15% of flight: shape leaves, cards arrive
+    const enter = Math.min(1, f * 9);            // first ~11% of flight: shape leaves, cards arrive
 
     // particles
     push += (touching - push) * 0.14;
@@ -471,6 +463,13 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
       const far = THREE.MathUtils.smoothstep(dz, 7, 16);      // 1 when far away, fades in from the fog
       const near = THREE.MathUtils.smoothstep(dz, 0.6, 2.2);  // 0 once it passes the camera
       m.material.uniforms.uOpacity.value = enter * (1 - far) * near;
+    }
+    // the caption names the picture you are looking at: the nearest one that hasn't gone past yet
+    const idx = Math.min(PIECES.length - 1, Math.max(0, Math.ceil((FLIGHT_START + 1.5 - camera.position.z) / SPACING)));
+    if (gallery.visible && idx !== lastIdx) {
+      lastIdx = idx;
+      caption.textContent = PIECES[idx].title;
+      count.textContent = `${idx + 1} of ${PIECES.length}`;
     }
     renderer.render(scene, camera);
   }

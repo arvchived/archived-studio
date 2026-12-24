@@ -296,7 +296,9 @@ html[data-picked] :is(.proof, .flight) { display: none; }
 
 /* ---------- Flight ---------- */
 .flight { height: 420vh; position: relative; }
-.flight-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--nav-h) + 40px) var(--gutter) 40px; pointer-events: none; }
+.flight-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: calc(var(--nav-h) + 40px) var(--gutter) 40px; pointer-events: none;
+  /* a little navy behind the title and the caption, so they stay readable over bright art */
+  background: linear-gradient(transparent, rgba(12, 19, 34, .72) 10%, rgba(12, 19, 34, .55) 19%, transparent 34%, transparent 62%, rgba(12, 19, 34, .82) 84%, rgba(12, 19, 34, .92)); }
 .flight-title { font: 700 clamp(2.4rem, 1.4rem + 3vw, 4.4rem)/1 var(--f-black); }
 .flight-caption { display: flex; gap: 16px; align-items: baseline; font-size: var(--step-1); font-weight: 600; }
 .flight-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
