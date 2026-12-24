@@ -146,8 +146,10 @@ form.addEventListener('input', (e) => {
   if (!form.querySelector('[aria-invalid="true"]')) statusEl.textContent = '';
 });
 
+let sending = false;
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (sending) return; // pressed twice: once is enough
   const wrong = [...form.querySelectorAll('input[required], select[required], textarea[required]')].filter((f) => !check(f));
   if (wrong.length) {
     statusEl.textContent = wrong.length === 1 ? 'Almost there. One thing to fix above.' : `Almost there. ${wrong.length} things to fix above.`;
@@ -161,7 +163,8 @@ form.addEventListener('submit', async (e) => {
   const byPhone = data.reach === 'phone';
   if (byPhone) delete data.email; else delete data.phone;
   data.reach = byPhone ? 'Phone / text' : 'Email';
-  sendBtn.disabled = true;
+  sending = true;
+  sendBtn.setAttribute('aria-disabled', 'true'); // not "disabled": that would throw keyboard users off the button and back to the top of the page
   sendBtn.textContent = 'sending…';
   statusEl.textContent = '';
   try {
@@ -193,7 +196,8 @@ form.addEventListener('submit', async (e) => {
     statusEl.replaceChildren("That didn't send. Your message is still here, so try again or ", a, '.');
     statusEl.dataset.state = 'error';
   } finally {
-    sendBtn.disabled = false;
+    sending = false;
+    sendBtn.removeAttribute('aria-disabled');
     sendBtn.textContent = 'send message';
   }
 });
