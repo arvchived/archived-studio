@@ -149,6 +149,7 @@ header{position:sticky;top:calc(-1*var(--strip))}
 .concept a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#FFC53D;font-weight:700;text-decoration:none;white-space:nowrap}
 .concept a:hover{text-decoration:underline;text-underline-offset:5px}
 .concept a:focus-visible{outline-color:#FFC53D;outline-offset:0}
+.concept a,.concept svg{flex:none}
 .concept svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:560px){:root{--strip:52px}.concept{font-size:12.5px}.concept .in{gap:12px}.concept p{text-align:right}}
 footer .row a{display:inline-block;padding-block:10px}
