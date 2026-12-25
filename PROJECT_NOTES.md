@@ -11,6 +11,11 @@ Portfolio for Archived Studio (formerly VANTA): game graphics for Roblox games (
 - Three.js 0.169, GSAP 3.12.5 + ScrollTrigger, Lenis 1.1.13, all loaded from jsDelivr via the import map in `index.html`.
 - If you change the import map, recompute its sha256 and update the CSP in `vercel.json`, or the scripts will be blocked.
 
+## Undo
+- The December 2026 version went live on Dec 25, 2026. The version before it is `3e97499`.
+- One change: every change is its own commit with a plain name. `git log --oneline` lists them, `git revert <code>` takes one out and leaves the rest.
+- All of it: `git revert --no-edit 3e97499..HEAD`, then push. Or ask Claude: "roll the portfolio back".
+
 ## Dec 23, 2026 upgrade
 - Website cards are short stories now. Real sites only: the two concept demos (Rotor House, Three Strings) were on here for a day and the owner took them off on Dec 24. Don't add them back.
 - The menu, picture viewer and reply card work even when the 3D server is down.
@@ -53,7 +58,7 @@ Portfolio for Archived Studio (formerly VANTA): game graphics for Roblox games (
 - Prices (USD): thumbnail + icon package $25, thumbnail or icon alone $15 each, graphic designs $20 (no POTW/TOTW wording; clients send details), flyers $10, simple site $80 + $20/month, 3D site $100 + $35/month, booking site $150 + $50/month for the whole business (set Oct 16, 2026; older prices no longer apply), clothing design bundle $40, logo bundle $15. No social/video service (user removed it).
 - Stats: 80M+ Roblox visits across games designed for, 20K+ YouTube views.
 - Work sorted by size: 16:9 = Game thumbnails, 512x512 = Game icons, 4:5 = Posters. Files in `/work`, each with a full and a `-sm` version (webp).
-- Websites: add each new site to `work.js` with `kind: 'website'`. `about` is the line under the name, `story` is two or three plain sentences (the problem, the idea, what changed), `describe` says what the picture shows, `big: true` gives it a full row on computers. Facts only, no results we can't show. Elev8 Barbershop added Oct 2026 (work/site-elev8.webp = its 'Pick your barber' section). Elev8 books through each barber's Booksy, so don't call it a live example of the booking plan. Finish Line GED added Nov 2026, a personal project (work/site-finish-line-ged.webp = its flash card quiz).
+- Websites: add each new site to `work.js` with `kind: 'website'`. `about` is the line under the name, `story` is two or three plain sentences (the problem, the idea, what changed), `describe` says what the picture shows, `big: true` gives it a full row on computers. Facts only, no results we can't show. Elev8 Barbershop added Oct 2026 (work/site-elev8.webp = its 'Pick your barber' section, retaken Dec 25, 2026 without the Christmas parts. When Elev8 changes, retake all three sizes: full 1600, `-sm` 800, `-xs` 480). Elev8 books through each barber's Booksy, so don't call it a live example of the booking plan. Finish Line GED added Nov 2026, a personal project (work/site-finish-line-ged.webp = its home page).
 
 - Plan buttons carry `data-topic`, which must match an option in the reply card's 'what do you need?' list.
 
