@@ -209,7 +209,7 @@
       if (n.classList.contains('menu-col') && !n.hidden) cols += 1;
     });
     $('services').hidden = !cols;
-    $('menu').dataset.cols = cols;
+    $('menu').dataset.cols = $('services').dataset.cols = cols; // the card, and the folder behind it
     $('websites').hidden = !sites.length && !want.includes('plans');
 
     $('empty').hidden = groups.length + sites.length > 0;
