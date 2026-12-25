@@ -12,6 +12,7 @@ const picked = () => root.hasAttribute('data-picked');       // a section is pic
 /* Settings worth knowing */
 const DOTS = { phone: 3800, computer: 14000 }; // dots in the big word
 const REST_AFTER = 4500;                       // milliseconds of movement after the last touch, scroll or mouse move
+const BODY = 0.15;                             // strength of the faint letters behind the dots
 
 /* Pieces in the walk: anything in work.js with a "walk" number */
 const PIECES = (window.ARCHIVED?.work || [])
@@ -101,7 +102,8 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
   renderer.setSize(view.w, view.h, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.setClearColor(0x0c1322, 1);
+  const navy = () => renderer.setClearColor(0x0c1322, 1);
+  navy();
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x0c1322, 10, 30);
@@ -128,18 +130,23 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
   const heroWord = document.querySelector('.hero-word');
   const solidWord = document.querySelector('.hero-solid');
   const particles = buildParticles();
-  scene.add(particles.points);
+  scene.add(particles.body, particles.points);
+  let lift = 0; // how high the word sits when the page is at the top
+  const place = () => { particles.mat.uniforms.uLift.value = lift + (window.scrollY / view.h) * visible(0).h; }; // it goes up with the page, so it stays next to "studio"
 
   // picks random points inside the same shape as the still wordmark, so the dots land exactly on top of it
   function buildParticles() {
-    const box = solidWord.viewBox.baseVal;
-    const W = 700, H = Math.ceil(W * box.height / box.width);
-    const c = document.createElement('canvas');
-    c.width = W; c.height = H;
-    const ctx = c.getContext('2d', { willReadFrequently: true });
-    ctx.scale(W / box.width, W / box.width);
-    ctx.fill(new Path2D(solidWord.querySelector('path').getAttribute('d')));
-    const ink = ctx.getImageData(0, 0, W, H).data;
+    const box = solidWord.viewBox.baseVal, aspect = box.height / box.width;
+    const drawWord = (W, more) => {
+      const c = document.createElement('canvas');
+      c.width = W; c.height = Math.ceil(W * aspect);
+      const ctx = c.getContext('2d', more);
+      ctx.scale(W / box.width, W / box.width);
+      ctx.fill(new Path2D(solidWord.querySelector('path').getAttribute('d')));
+      return { c, ctx };
+    };
+    const W = 700, word = drawWord(W, { willReadFrequently: true }), H = word.c.height;
+    const ink = word.ctx.getImageData(0, 0, W, H).data;
 
     const n = isSmall() ? DOTS.phone : DOTS.computer;
     const pos = new Float32Array(n * 3), scat = new Float32Array(n * 3), rnd = new Float32Array(n);
@@ -147,7 +154,7 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
       let x = 0, y = 0, tries = 0;
       do { x = Math.random() * W; y = Math.random() * H; tries++; } while (tries < 60 && ink[((y | 0) * W + (x | 0)) * 4 + 3] < 128);
       pos[i * 3] = x / W - 0.5;              // -0.5..0.5 across the word
-      pos[i * 3 + 1] = -(y - H / 2) / W;     // same scale vertically, centred
+      pos[i * 3 + 1] = aspect / 2 - y / W;   // same scale vertically, centred
       pos[i * 3 + 2] = (Math.random() - 0.5) * 0.02;
       const r = 5 + Math.random() * 9, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
       scat[i * 3] = r * Math.sin(ph) * Math.cos(th);
@@ -200,8 +207,36 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
     });
     const points = new THREE.Points(g, mat);
     points.frustumCulled = false;
-    points.visible = !reduced; // animations off: the still wordmark stays
-    return { points, mat, aspect: box.height / box.width };
+    points.renderOrder = 1;
+
+    // The faint letters behind the dots, so the word stays easy to read. They share the dots' own numbers and camera, and the
+    // cursor pushes them aside in the same way: whatever the mouse, the scrolling or the window does, the two move as one.
+    const { uScale, uLift, uPush, uMouse, uScatter } = mat.uniforms;
+    const big = drawWord(isSmall() ? 800 : 1400).c;
+    const body = new THREE.Mesh(new THREE.PlaneGeometry(1.5, aspect + 0.5), new THREE.ShaderMaterial({ // a little room around the word, for letters that are pushed out
+      transparent: true, depthWrite: false,
+      uniforms: { uScale, uLift, uPush, uMouse, uScatter, uWord: { value: new THREE.CanvasTexture(big) }, uTall: { value: big.height / big.width }, uTop: { value: aspect / 2 }, uShow: { value: BODY } },
+      vertexShader: /* glsl */`
+        uniform float uScale, uLift; varying vec2 vAt;
+        void main(){
+          vec3 p = position * uScale; p.y += uLift; vAt = p.xy;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+        }`,
+      fragmentShader: /* glsl */`
+        uniform sampler2D uWord; uniform float uScale, uLift, uPush, uScatter, uTall, uTop, uShow; uniform vec2 uMouse; varying vec2 vAt;
+        void main(){
+          // the dots here were pushed away from the cursor: look up where they came from
+          vec2 d = vAt - uMouse; float now = length(d), was = now;
+          for (int i = 0; i < 7; i++) was = now - 0.55 * uPush * (1.0 - uScatter) * (1.0 - smoothstep(0.0, 1.6, was));
+          vec2 p = (uMouse + d / max(now, 1e-4) * was - vec2(0.0, uLift)) / uScale;
+          vec2 uv = vec2(p.x + 0.5, 1.0 - (uTop - p.y) / uTall);
+          vec2 inside = step(0.0, uv) * step(uv, vec2(1.0));
+          gl_FragColor = vec4(0.910, 0.922, 0.945, texture2D(uWord, uv).a * inside.x * inside.y * step(0.0, was) * uShow);
+        }`,
+    }));
+    body.frustumCulled = false;
+    points.visible = body.visible = !reduced; // animations off: the still wordmark stays
+    return { points, body, mat, aspect };
   }
 
   // place the particle word inside the .hero-word box, centred, as large as the box allows (the still word uses the same numbers in styles.css)
@@ -212,7 +247,8 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
     const u = particles.mat.uniforms;
     u.uScale.value = Math.min(box.w * 0.92, (box.h * 0.9) / particles.aspect, 30);
     const cy = (r.top + r.height / 2 + window.scrollY) / view.h; // 0..1 from top of the page
-    u.uLift.value = (0.5 - cy) * h;
+    lift = (0.5 - cy) * h;
+    place();
     u.uSize.value = (isSmall() ? 25 : 34) * dpr();
   }
   fitParticles();
@@ -432,8 +468,10 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
     push += (touching - push) * 0.14;
     const u = particles.mat.uniforms;
     u.uPush.value = push;
+    place();
     u.uScatter.value = Math.min(1, S.loose + S.scatter);
     u.uAlpha.value = (1 - S.scatter * 0.55) * (1 - ease(enter) * 0.75);
+    particles.body.material.uniforms.uShow.value = BODY * (1 - ease(Math.min(1, S.scatter * 3))); // gone by the time the dots have come loose
 
     // animations off: the knot waits for its own section and holds still
     if (reduced) S.shape = proofEl.getBoundingClientRect().top < window.innerHeight * 0.2 ? 1 : 0;
@@ -455,8 +493,9 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
     // flight
     gallery.visible = f > 0.001;
     camera.position.z = CAM_Z - f * FLIGHT_DIST;
-    camera.position.x += (tilt.x * 0.4 - camera.position.x) * 0.06;
-    camera.position.y += (tilt.y * 0.25 - camera.position.y) * 0.06;
+    const lean = 0.25 + 0.75 * enter;            // only a little at the top, so the word never leans into "studio" or the line under it
+    camera.position.x += (tilt.x * 0.4 * lean - camera.position.x) * 0.06;
+    camera.position.y += (tilt.y * 0.25 * lean - camera.position.y) * 0.06;
     camera.lookAt(camera.position.x * 0.5, camera.position.y * 0.5, camera.position.z - 10);
     for (const m of cards) {
       const dz = camera.position.z - m.position.z;           // distance in front of camera
@@ -473,6 +512,10 @@ async function build3D({ THREE, gsap, ScrollTrigger, reduced, watermark, spareMo
     }
     renderer.render(scene, camera);
   }
+
+  // some phones take the graphics away while the page is in the background: the still word stands in until they're back
+  canvas.addEventListener('webglcontextlost', () => root.classList.remove('live'));
+  canvas.addEventListener('webglcontextrestored', () => { navy(); redraw = true; root.classList.toggle('live', !reduced); });
 
   /* ---------- The opening: the solid word comes loose into dots, then files itself back into letters ---------- */
   if (!reduced) {

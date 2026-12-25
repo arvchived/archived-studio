@@ -199,9 +199,9 @@ main, .nav, .foot { position: relative; z-index: 1; }
 .hero-line > span:not(.sr-only) { display: inline-block; }
 .hero-top { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--line-dark); padding-top: calc(8px + var(--give) / 3); }
 .hero-word { position: relative; display: grid; place-items: center; min-height: 0; }
-/* the still wordmark. 92% and 90% are the same numbers stage.js uses, so the dots land exactly on top of it */
+/* the still wordmark, before the dots take over. 92% and 90% are the same numbers stage.js uses, so the dots land exactly on top of it */
 .hero-solid { position: absolute; left: 4%; top: 5%; width: 92%; height: 90%; fill: var(--paper); transition: opacity .6s ease-out; }
-.live .hero-solid { opacity: .15; } /* a faint body behind the dots, so the word stays easy to read */
+.live .hero-solid { opacity: 0; } /* stage.js draws the faint letters behind the dots itself, so the two always move together */
 .hero-studio {
   position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%);
   font: 700 .8rem var(--f); letter-spacing: .6em; text-transform: lowercase; color: var(--court); padding-left: .6em; white-space: nowrap;
