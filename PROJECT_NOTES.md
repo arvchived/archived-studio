@@ -12,7 +12,7 @@ Portfolio for Archived Studio (formerly VANTA): game graphics for Roblox games (
 - If you change the import map, recompute its sha256 and update the CSP in `vercel.json`, or the scripts will be blocked.
 
 ## Dec 23, 2026 upgrade
-- Website cards are short stories now. Two concept projects can be opened and played with: `/concepts/rotor-house` and `/concepts/three-strings`. They are copies of the demos, with made-up businesses. Keep the strip at the top that says so, and keep `noindex`. Use paths that start with `/` in them, and no inline styles or scripts (the security rules block those).
+- Website cards are short stories now. Real sites only: the two concept demos (Rotor House, Three Strings) were on here for a day and the owner took them off on Dec 24. Don't add them back.
 - The menu, picture viewer and reply card work even when the 3D server is down.
 - Nothing moves by itself for more than 5 seconds. Scrolling, touching or moving the mouse wakes it up (`REST_AFTER` in `stage.js`).
 - The smallest text size is `--label` in `styles.css` (13px). Don't go under 12.
@@ -25,8 +25,7 @@ Portfolio for Archived Studio (formerly VANTA): game graphics for Roblox games (
 - Words in [square brackets] in a section's `text` in `work.js` turn into the yellow link that jumps to the prices.
 - Reply card: name takes 80 letters, email 120, phone 30, message 3,000. A line says so when the message is full. If sending fails, the typed words stay, and there's a link that opens the same message as an email (a very long one is cut short there, and says so).
 - Text size: the site follows a visitor who has made their browser's text bigger, up to double. The last block in `styles.css` is for phones. The header, the rate card and the footer switch layout at sizes written in `em` for the same reason (53.75em is 860px, 61.25em is 980px at normal size). Keep new ones in `em` too, or prices get cut off for those visitors.
-- Rotor House on phones: the wheel stays whole at the top and the words slide up under its soft edge. In its `style.css`, `--cut` is where the wheel's part of the screen ends and `--hold` is how long a caption stands still. `wheel.js` times the film to the captions by itself, so words can change freely. A wheel picture that fails to load is skipped.
-- Both concept pages show their prices and phone number with scripts off. `noscript.css` in each folder hides what can't work then. If a price changes there, change the `<noscript>` line too (Three Strings) or the list in `index.html` (Rotor House).
+- The big word is one piece: the dots and the faint letters behind them are drawn together in `stage.js` (`buildParticles`), so the mouse, scrolling or a new window size can't pull them apart. The still word in `index.html` only shows before the dots start, or when there is no 3D. The word goes up with the page and leans only a little, so it never runs into "studio".
 
 ## Design system
 - Colors: ink `#0C1322`, ink-2 `#16203A`, paper `#E8EBF1`, court yellow `#FFC53D`, volt blue `#3D5CFF`, slate `#8B94A7`.

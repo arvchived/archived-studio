@@ -32,24 +32,6 @@
       ]
     },
     {
-      "source": "/concepts/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
-    },
-    {
-      "source": "/concepts/rotor-house/img/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=2592000"
-        }
-      ]
-    },
-    {
       "source": "/work/(.*)",
       "headers": [
         {

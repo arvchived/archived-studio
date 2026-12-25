@@ -29,7 +29,7 @@ window.ARCHIVED = {
       price: 'from $80 + $20 / month',
       image: 'site-elev8',                 // picture file name, without the ending
       heading: 'websites for your business.',
-      text: "Sites I've built, two made-up shops you can play with, then the [plans and prices].",
+      text: "Sites I've built, then the [plans and prices].",
       prices: ['plans'],                   // which prices to show: plans, game, design, websites
     },
     {
@@ -142,32 +142,6 @@ window.ARCHIVED = {
       describe: 'The Finish Line GED home page, styled like a study binder with colored tabs.',
       link: 'https://finish-line-ged.vercel.app', linkText: 'Open Finish Line',
       madeWith: 'HTML, CSS and JavaScript',
-      in: ['websites'],
-    },
-    {
-      kind: 'website', file: 'concept-rotor-house', address: 'concepts/rotor-house',
-      title: 'rotor house',
-      about: 'Concept by Archived Studio. The business is made up.',
-      story: [
-        "You can't see your own brakes, so a repair price is hard to trust.",
-        'So the wheel comes apart as you scroll and shows you the pads, the caliper and the rotor.',
-        'Wear a pad down with the slider, or pick the noise your car makes to see the likely cause.',
-      ],
-      describe: 'A car wheel pulled apart on a yellow page, with the red caliper, the hub, the rotor and the tire labeled.',
-      link: '/concepts/rotor-house', linkText: 'Take the wheel apart',
-      in: ['websites'],
-    },
-    {
-      kind: 'website', file: 'concept-three-strings', address: 'concepts/three-strings',
-      title: 'three strings',
-      about: 'Concept by Archived Studio. The business is made up.',
-      story: [
-        "A piano slips out of tune slowly, so it's easy to stop hearing it.",
-        "So this piano tuner's page starts out of tune, and the headlines print double.",
-        'Slide the two strings until the wobble stops. The letters line up and the page turns from red to green.',
-      ],
-      describe: 'The Three Strings page out of tune: a doubled white headline on red, above three piano strings.',
-      link: '/concepts/three-strings', linkText: 'Tune the page',
       in: ['websites'],
     },
   ],

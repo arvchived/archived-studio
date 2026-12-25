@@ -1,4 +1,4 @@
-# Search engines are welcome. The made-up concept shops ask not to be listed on their own pages.
+# Search engines are welcome.
 User-agent: *
 Allow: /
 
