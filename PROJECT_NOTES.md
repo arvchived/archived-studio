@@ -5,7 +5,7 @@ Read this first at the start of any session on this repo.
 ## What this is
 The portfolio of Archived Studio (formerly VANTA): websites for Milwaukee shops, and graphics for Roblox games (mainly RH2: The Journey). Static site, no build step, deployed on Vercel from GitHub (`arvchived/archived-studio`, Vercel team `archived-studio`). Every push to `main` is live in about a minute, so ask the owner first.
 
-## The idea ("Next slide", Dec 28, 2026)
+## The idea ("Next slide", Dec 28, 2026, live since Dec 29)
 An old slide projector in a dark Milwaukee room throws the real work on a Cream City brick wall. Every scroll is the next slide: the word "archived", Elev8's page, the Season 5 banner, then an empty slide for the visitor. You go through the light and the screen is paper. Then: the two live sites, the plans, eight art pieces to pick from, the rate card, about, the form inside the empty slide's light, the fine print.
 
 The owner liked this design. On the same day he turned down a separate phone layout (upright slides filling the screen, swipe strips, plan tabs): "go back to what we had before". Keep the phone layout as it is.
@@ -27,7 +27,8 @@ The owner liked this design. On the same day he turned down a separate phone lay
 ## Rules that are easy to break
 - `PLAN` in `main.js` adds up to 3.97. The same number is in `styles.css` at `.film`. Change both or neither.
 - `--s`, `--l` and `--bar` in `styles.css`: the screen with and without a phone's browser bars. The film uses the tall one so no dark strip shows under the bright screen at the end.
-- Under 1024px wide, `.room img` in `styles.css` has the shape of the `artP-` pictures (39 / 43) written in. Without it the page grows by about 200px when the picture arrives, and iPhone visitors who tapped a menu link land in the wrong spot. If those pictures ever change shape, change it there too.
+- Under 1024px wide, `.room img` in `styles.css` has the shape of the `artP-` pictures (39 / 43) written in. Without it the page grows by about 200px when the picture arrives, and visitors on phones who tapped a menu link land in the wrong spot. If those pictures ever change shape, change it there too.
+- `scroll-margin-top` on `.sites`, `.wall` and `.ask` in `styles.css` keeps their headings out from under the menu bar after a tap on a link. If you move a heading or change the bar, tap every menu link again on a phone and a computer.
 - The form has to stay inside the light, so its error words sit on the label's line and nothing moves. The sizes come from the picture (`--u`).
 - The safety rules in `vercel.json` allow no scripts, styles or `style="..."` written inside the page. Put them in the files. The film plays from a `blob:` address, which is allowed for video only.
 - Less motion or data saver turned on: the stills, no film. No scripts: one still, all the words and prices, and an email address.

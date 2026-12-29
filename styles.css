@@ -75,7 +75,7 @@ h3 { font-stretch: 62%; font-weight: 800; font-size: clamp(36px, 3.9vw, 56px); l
 .has .plus { font-weight: 700; margin-bottom: 14px; } .has .month { margin-top: 20px; color: var(--gray); } .month b { color: var(--ink); font-weight: 600; } .who .link { margin-top: 10px; }
 
 /* ---------- the wall ---------- */
-.wall { position: relative; background: var(--night); max-width: 1920px; margin: 0 auto; }
+.wall { position: relative; background: var(--night); max-width: 1920px; margin: 0 auto; scroll-margin-top: 76px; } /* a link to it stops at the edge of the menu bar, so the heading shows */
 .wall { --h: min(59.72vw, 1146px, max(620px, 100svh - 80px)); } .room { position: relative; } .room img { width: 100%; height: var(--h); object-fit: cover; object-position: 50% -2.5vw; }
 .room::after { content: ""; position: absolute; inset: auto 0 0; height: 210px; background: linear-gradient(0deg, var(--night) 20%, rgba(11,12,17,.55) 52%, rgba(11,12,17,0)); }
 .talk { position: absolute; left: var(--gut); top: clamp(44px, 4.3vw, 80px); width: 27%; }
@@ -112,7 +112,7 @@ h3 { font-stretch: 62%; font-weight: 800; font-size: clamp(36px, 3.9vw, 56px); l
 
 /* ---------- the empty slide ---------- */
 /* The picture is 1440 by 1180 with the light at 520,100 and 860 by 660. Everything here is measured from that, so the form always sits in the light. */
-.ask { --u: calc(min(100vw, 1920px) / 1440); position: relative; max-width: 1920px; margin: 0 auto; overflow: hidden; }
+.ask { --u: calc(min(100vw, 1920px) / 1440); position: relative; max-width: 1920px; margin: 0 auto; overflow: hidden; scroll-margin-top: 40px; }
 .ask .pic { position: absolute; inset: auto 0 0; height: calc(1180 * var(--u)); background: 0 100% / calc(1440 * var(--u)) auto no-repeat; } .later .ask .pic { background-image: url(/pics/askD.jpg); } .ask .pic::before { content: ""; position: absolute; inset: 0 0 auto; height: 96px; background: linear-gradient(180deg, var(--night), rgba(11,12,17,0)); }
 .ask .pic::after { content: ""; position: absolute; inset: auto 0 0; height: 130px; background: linear-gradient(0deg, var(--night), rgba(11,12,17,0)); } .ask .wrap { position: relative; max-width: none; height: calc(1180 * var(--u)); }
 .lead-in { position: absolute; left: var(--gut); top: calc(92 * var(--u)); width: calc(400 * var(--u)); } .lead-in h2 { font-size: calc(88 * var(--u)); text-wrap: wrap; } .lead-in > p { margin-top: 24px; font-size: 19px; color: #d9d6d0; max-width: 370px; }
@@ -136,10 +136,10 @@ fieldset.f { display: flex; flex-wrap: wrap; gap: 0 12px; } fieldset legend { fl
 /* ---------- smaller computers and tablets ---------- */
 @media (max-width: 1023px) {
   .rows > li { grid-template-columns: 1fr 1fr; } .has { grid-column: 1 / -1; }
-  .talk { position: static; width: auto; padding: 90px var(--gut) 20px; } .wall { display: flex; flex-direction: column; } .room { order: 2; } .room img { height: auto; aspect-ratio: 39 / 43; object-position: 50% 50%; } .room::after { height: 90px; background: linear-gradient(0deg, var(--night), rgba(11,12,17,0)); } .slides { position: relative; inset: auto; order: 3; grid-template-columns: repeat(4, 1fr); margin-top: 6px; } .stats { order: 4; }
+  .talk { position: static; width: auto; padding: 90px var(--gut) 20px; } .wall { display: flex; flex-direction: column; scroll-margin-top: 0; } .room { order: 2; } .room img { height: auto; aspect-ratio: 39 / 43; object-position: 50% 50%; } .room::after { height: 90px; background: linear-gradient(0deg, var(--night), rgba(11,12,17,0)); } .slides { position: relative; inset: auto; order: 3; grid-template-columns: repeat(4, 1fr); margin-top: 6px; } .stats { order: 4; }
   .about .wrap { grid-template-columns: 1fr; } .tell { justify-self: start; }
   .terms { grid-template-columns: 1fr 1fr; }
-  .ask { --u: calc(100vw / 980); } .ask .pic { background-position-x: calc(-460 * var(--u)); } .ask .wrap { height: auto; padding-bottom: calc(420 * var(--u)); } .lead-in { position: static; width: auto; padding-bottom: 40px; } .lead-in h2 { font-size: 9.4vw; } br.w { display: none; } .blank { position: static; margin-left: calc(60 * var(--u) - var(--gut)); padding: 30px 34px 0; gap: 16px 20px; } .f input:not([type=radio]), .f select, .pick span { height: 50px; } .f textarea { height: calc(130 * var(--u)); }
+  .ask { --u: calc(100vw / 980); scroll-margin-top: 110px; } .ask .pic { background-position-x: calc(-460 * var(--u)); } .ask .wrap { height: auto; padding-bottom: calc(420 * var(--u)); } .lead-in { position: static; width: auto; padding-bottom: 40px; } .lead-in h2 { font-size: 9.4vw; } br.w { display: none; } .blank { position: static; margin-left: calc(60 * var(--u) - var(--gut)); padding: 30px 34px 0; gap: 16px 20px; } .f input:not([type=radio]), .f select, .pick span { height: 50px; } .f textarea { height: calc(130 * var(--u)); }
 }
 @media (min-width: 1024px) and (max-width: 1279px) { .lead-in > p { font-size: 17px; margin-top: 16px; } .direct { margin-top: 20px; gap: 6px; font-size: 16px; } .blank { gap: 14px 20px; } .f input:not([type=radio]), .f select, .pick span { height: 48px; } .f textarea { height: 110px; } .f label, .f legend { margin-bottom: 5px; font-size: 16px; } .say.three h2 { font-size: 6vw; } .say.three { bottom: calc(150px + var(--bar)); } }
 
@@ -181,6 +181,7 @@ fieldset.f { display: flex; flex-wrap: wrap; gap: 0 12px; } fieldset legend { fl
   .go { bottom: calc(40px + var(--bar)); gap: 14px; } .go .btn { min-height: 48px; padding: 0 20px; font-size: 16px; } .go p { font-size: 13.5px; }
   .tray { bottom: calc(10px + var(--bar)); height: 18px; } .tray i { width: 2px; height: 7px; margin-left: -1px; } .tray i.stop { height: 11px; } .tray i.on { height: 18px; }
 }
+@media (max-height: 540px) and (min-aspect-ratio: 5/4) and (min-width: 1024px) { .wall { scroll-margin-top: 52px; } }
 @media (max-height: 540px) and (min-aspect-ratio: 5/4) and (max-width: 640px) { .go i { display: block; } .go p span { display: none; } }
 
 /* ---------- less motion, no scripts, and the page that isn't there ---------- */
