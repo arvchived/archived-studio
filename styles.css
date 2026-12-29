@@ -45,7 +45,7 @@ a { color: inherit; } img, svg, video { display: block; max-width: 100%; }
 .still { opacity: 0; } .s1 { opacity: 1; background-image: url(/pics/stop1.jpg); } .later .s2 { background-image: url(/pics/stop2.jpg); } .later .s3 { background-image: url(/pics/stop3.jpg); } .later .s4 { background-image: url(/pics/stop4.jpg); } /* .later goes on the page once the first screen is in, see main.js */
 .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,10,14,.62), rgba(9,10,14,.34) 32%, rgba(9,10,14,0) 52%), linear-gradient(0deg, rgba(9,10,14,.6), rgba(9,10,14,0) 24%), linear-gradient(180deg, rgba(9,10,14,.55), rgba(9,10,14,0) 16%); }
 .flood { position: absolute; inset: 0; background: var(--paper); opacity: 0; }
-.lit { position: absolute; left: 0; top: 0; width: 1000px; height: 562px; display: grid; place-content: center; transform-origin: 0 0; opacity: 0; color: #1c1a17; }
+.lit { position: absolute; left: 0; top: 0; width: 1000px; height: 562px; display: grid; place-content: center; transform-origin: 0 0; opacity: 0; visibility: hidden; color: #1c1a17; }
 .lit h2 { font-size: 196px; line-height: .9; }
 .say { position: absolute; left: var(--gut); bottom: calc(164px + var(--bar)); opacity: 0; } .say.one { opacity: 1; }
 .say h1, .say h2 { font-size: clamp(54px, min(6.95vw, 11.6svh), 132px); }

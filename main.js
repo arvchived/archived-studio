@@ -94,7 +94,7 @@
     });
     const lo = smooth((at - (stops[3] - 7)) / 5) * (1 - smooth((push - .24) / .34)); // the words in the light
     set(lit, 'opacity', lo.toFixed(3));
-    set(lit, 'pointerEvents', lo ? 'auto' : 'none');
+    set(lit, 'visibility', lo ? 'visible' : 'hidden');
     if (lo) lit.style.transform = onto(wall(at), 1000, 562);
     set(flood, 'opacity', smooth((push - .56) / .26).toFixed(3));
     // on phones the picture is only part of the screen, so it grows to fill all of it as you go into the light
