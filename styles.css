@@ -136,7 +136,7 @@ fieldset.f { display: flex; flex-wrap: wrap; gap: 0 12px; } fieldset legend { fl
 /* ---------- smaller computers and tablets ---------- */
 @media (max-width: 1023px) {
   .rows > li { grid-template-columns: 1fr 1fr; } .has { grid-column: 1 / -1; }
-  .talk { position: static; width: auto; padding: 90px var(--gut) 20px; } .wall { display: flex; flex-direction: column; } .room { order: 2; } .room img { height: auto; object-position: 50% 50%; } .room::after { height: 90px; background: linear-gradient(0deg, var(--night), rgba(11,12,17,0)); } .slides { position: relative; inset: auto; order: 3; grid-template-columns: repeat(4, 1fr); margin-top: 6px; } .stats { order: 4; }
+  .talk { position: static; width: auto; padding: 90px var(--gut) 20px; } .wall { display: flex; flex-direction: column; } .room { order: 2; } .room img { height: auto; aspect-ratio: 39 / 43; object-position: 50% 50%; } .room::after { height: 90px; background: linear-gradient(0deg, var(--night), rgba(11,12,17,0)); } .slides { position: relative; inset: auto; order: 3; grid-template-columns: repeat(4, 1fr); margin-top: 6px; } .stats { order: 4; }
   .about .wrap { grid-template-columns: 1fr; } .tell { justify-self: start; }
   .terms { grid-template-columns: 1fr 1fr; }
   .ask { --u: calc(100vw / 980); } .ask .pic { background-position-x: calc(-460 * var(--u)); } .ask .wrap { height: auto; padding-bottom: calc(420 * var(--u)); } .lead-in { position: static; width: auto; padding-bottom: 40px; } .lead-in h2 { font-size: 9.4vw; } br.w { display: none; } .blank { position: static; margin-left: calc(60 * var(--u) - var(--gut)); padding: 30px 34px 0; gap: 16px 20px; } .f input:not([type=radio]), .f select, .pick span { height: 50px; } .f textarea { height: calc(130 * var(--u)); }

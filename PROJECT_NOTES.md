@@ -27,6 +27,7 @@ The owner liked this design. On the same day he turned down a separate phone lay
 ## Rules that are easy to break
 - `PLAN` in `main.js` adds up to 3.97. The same number is in `styles.css` at `.film`. Change both or neither.
 - `--s`, `--l` and `--bar` in `styles.css`: the screen with and without a phone's browser bars. The film uses the tall one so no dark strip shows under the bright screen at the end.
+- Under 1024px wide, `.room img` in `styles.css` has the shape of the `artP-` pictures (39 / 43) written in. Without it the page grows by about 200px when the picture arrives, and iPhone visitors who tapped a menu link land in the wrong spot. If those pictures ever change shape, change it there too.
 - The form has to stay inside the light, so its error words sit on the label's line and nothing moves. The sizes come from the picture (`--u`).
 - The safety rules in `vercel.json` allow no scripts, styles or `style="..."` written inside the page. Put them in the files. The film plays from a `blob:` address, which is allowed for video only.
 - Less motion or data saver turned on: the stills, no film. No scripts: one still, all the words and prices, and an email address.
