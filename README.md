@@ -1,5 +1,5 @@
 # Archived Studio
 
-Portfolio for Archived Studio: game graphics for Roblox games and 3D websites.
+Portfolio for Archived Studio: websites for Milwaukee shops and graphics for Roblox games.
 
-Static site (Three.js, GSAP, Lenis) deployed on Vercel. See PROJECT_NOTES.md for how it's built and how to add work.
+Static site, no build step, deployed on Vercel. See PROJECT_NOTES.md for how it's built and how to add work.
