@@ -92,7 +92,7 @@
       set(e, 'pointerEvents', o ? 'auto' : 'none'); // see-through, not gone: screen readers can always read all four
       set(e, 'transform', o === 1 || o === 0 || calm ? 'none' : `translateY(${((d < 0 ? 1 : -1) * (1 - o) * 14).toFixed(1)}px)`);
     });
-    const lo = smooth((at - (stops[3] - 7)) / 5) * (1 - smooth((push - .24) / .34)); // the words in the light
+    const lo = smooth((at - (stops[3] - 7)) / 5) * (1 - (tall.matches ? smooth((push - .1) / .16) : smooth((push - .24) / .34))); // the words in the light. On phones they're gone before the zoom pushes them past the edges
     set(lit, 'opacity', lo.toFixed(3));
     set(lit, 'visibility', lo ? 'visible' : 'hidden');
     if (lo) lit.style.transform = onto(wall(at), 1000, 562);

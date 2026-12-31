@@ -13,6 +13,7 @@ The owner liked this design. On the same day he turned down a separate phone lay
 ## Undo
 - The version before this one is `6bb6712` (live from Dec 25, 2026: the dotted word, the picker, the 3D walk). The one before that is `3e97499`.
 - To go back: `git revert` the commits after `6bb6712`, then push. Or ask Claude: "roll the portfolio back".
+- The small polish of Dec 30, 2026 is one commit on top of `f11663c`. Revert only that one to undo it.
 
 ## Files
 - `index.html`, `styles.css`, `404.html`
@@ -30,6 +31,8 @@ The owner liked this design. On the same day he turned down a separate phone lay
 - Under 1024px wide, `.room img` in `styles.css` has the shape of the `artP-` pictures (39 / 43) written in. Without it the page grows by about 200px when the picture arrives, and visitors on phones who tapped a menu link land in the wrong spot. If those pictures ever change shape, change it there too.
 - `scroll-margin-top` on `.sites`, `.wall` and `.ask` in `styles.css` keeps their headings out from under the menu bar after a tap on a link. If you move a heading or change the bar, tap every menu link again on a phone and a computer.
 - The form has to stay inside the light, so its error words sit on the label's line and nothing moves. The sizes come from the picture (`--u`).
+- Hover looks are only for a mouse (`@media (hover: hover) and (pointer: fine)`), so nothing stays lit after a tap on a phone. Anything new you can press needs its own `:active` look.
+- On phones the words in the last slide fade out before the zoom pushes them past the edges (`lo` in `main.js`).
 - The safety rules in `vercel.json` allow no scripts, styles or `style="..."` written inside the page. Put them in the files. The film plays from a `blob:` address, which is allowed for video only.
 - Less motion or data saver turned on: the stills, no film. No scripts: one still, all the words and prices, and an email address.
 - Old addresses still work: `/#services`, `/#contact`, `/#work`, `/?for=websites`, `/?for=game-art`, `/?for=posters` (see `RENAMED` in `main.js`).
